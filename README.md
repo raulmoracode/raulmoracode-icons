@@ -177,11 +177,17 @@ pnpm run build
 # Check formatting and lint rules with Biome
 pnpm run check
 
+# Typecheck source and test files
+pnpm run typecheck
+
 # Format files with Biome
 pnpm run format
 
 # Run the Vitest suite once
 pnpm test
+
+# Run tests with V8 coverage thresholds
+pnpm run test:coverage
 
 # Run the Vitest suite in watch mode
 pnpm run test:watch
@@ -218,14 +224,17 @@ list in that script must be extended too.
 
 - **Tests:** Vitest with `jsdom` and Testing Library (`@testing-library/jest-dom`). Every
   icon has its own test file, and `src/index.test.ts` verifies that every icon file is
-  exported from the barrel exactly once as a component.
+  exported from the barrel exactly once as a component, has a sibling test file and has
+  a matching package subpath export. `pnpm run test:coverage` enforces V8 coverage
+  thresholds; `pnpm run typecheck` checks source and test files with TypeScript.
 - **Lint and formatting:** Biome 2.5 with 2-space indentation, single quotes, semicolons
   and `es5` trailing commas.
 - **Build:** `tsc` emits ESM JavaScript, `.d.ts` declarations and declaration maps into
   `dist/`.
 
 The CI workflow in `.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile`,
-`pnpm run generate:check`, `pnpm run check`, `pnpm run test` and `pnpm run build` for
+`pnpm run generate:check`, `pnpm run check`, `pnpm run typecheck`,
+`pnpm run test:coverage` and `pnpm run build` for
 pushes to `main` and pull requests to `main`. Releases are handled by the separate
 tag-triggered `.github/workflows/publish.yml` workflow.
 

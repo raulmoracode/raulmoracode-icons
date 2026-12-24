@@ -29,8 +29,10 @@ for agent behavior and update the docs together.
 | `pnpm run generate` | Regenerate `src/index.ts`, `package.json` `exports` and README blocks. |
 | `pnpm run generate:check` | Fail if generated files are stale (no writes). |
 | `pnpm run check` | Run Biome lint and format checks. |
+| `pnpm run typecheck` | Typecheck source and test files with `tsconfig.test.json`. |
 | `pnpm run format` | Format files with Biome (`biome format --write .`). |
 | `pnpm test` | Run the Vitest suite once. |
+| `pnpm run test:coverage` | Run Vitest with V8 coverage thresholds. |
 | `pnpm run test:watch` | Run Vitest in watch mode. |
 
 **Before declaring any change complete, run the CI sequence in this order:**
@@ -38,7 +40,8 @@ for agent behavior and update the docs together.
 ```bash
 pnpm run generate:check
 pnpm run check
-pnpm run test
+pnpm run typecheck
+pnpm run test:coverage
 pnpm run build
 ```
 

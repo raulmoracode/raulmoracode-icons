@@ -102,8 +102,11 @@ jobs:
       - name: Check lint and formatting
         run: pnpm run check
 
+      - name: Typecheck
+        run: pnpm run typecheck
+
       - name: Test
-        run: pnpm test
+        run: pnpm run test:coverage
 
       - name: Build
         run: pnpm run build
