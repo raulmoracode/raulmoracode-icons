@@ -1,4 +1,7 @@
 packages:
   - "."
+overrides:
+  source-map-js: "1.3.0"
 minimumReleaseAgeExclude:
-  - jsdom@30.1.1
+  - jsdom@31.3.0
+  - vite@8.4.6
