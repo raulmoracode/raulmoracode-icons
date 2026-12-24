@@ -6,6 +6,7 @@ conventions, how to add or update an icon, and the Git workflow used in this rep
 ## Before you start
 
 - Search the existing issues and pull requests before opening a new one.
+- By participating you agree to follow the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - Security vulnerabilities must never be reported in a public issue. Follow
   [SECURITY.md](SECURITY.md) and use GitHub private vulnerability reporting.
 - Keep each pull request focused on one logical change. Split unrelated work into
@@ -65,7 +66,7 @@ pnpm run build
 - `.github/workflows/publish.yml` - tag-triggered npm publish workflow with release gates.
 - `docs/RELEASING.md` - release policy, publish gates, checklist and rollback.
 
-See [ARQUITECTURE.md](ARQUITECTURE.md) for the full architecture.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full architecture.
 
 ## Code style
 
@@ -239,7 +240,7 @@ Releases follow [docs/RELEASING.md](docs/RELEASING.md). In short:
    - move `[Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, leave `Unreleased` empty and
      update the comparison links;
    - update version references in the docs (`README.md`, `AGENTS.md`,
-     `ARQUITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/RELEASING.md`).
+     `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/RELEASING.md`).
 3. Merge the release PR with green CI. Pushing tags requires explicit authorization:
    create the annotated tag `vX.Y.Z` on the release commit on `main` and push it.
 4. `.github/workflows/publish.yml` then validates the tag, version, CHANGELOG section,

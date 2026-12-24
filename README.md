@@ -248,9 +248,10 @@ and a clean install, and creates a GitHub Release from the changelog section. Se
 ## Project documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) - setup, conventions and pull request workflow.
-- [ARQUITECTURE.md](ARQUITECTURE.md) - how the package, generator, build and CI fit together.
+- [ARCHITECTURE.md](ARCHITECTURE.md) - how the package, generator, build and CI fit together.
 - [docs/RELEASING.md](docs/RELEASING.md) - release policy, publishing gates and rollback.
 - [CHANGELOG.md](CHANGELOG.md) - version history.
 - [SECURITY.md](SECURITY.md) - how to report vulnerabilities privately.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) - community expectations and reporting.
 - [AGENTS.md](AGENTS.md) - repository instructions for AI coding agents.
 - [LICENSE](LICENSE) - MIT license, Copyright (c) 2026 RaulMoraCode.
