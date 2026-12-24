@@ -1,0 +1,35 @@
+name: Bug report
+description: Report incorrect rendering, props behavior, exports or tooling.
+title: "fix: <short summary>"
+labels: ["type:fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Do not use this form for security vulnerabilities; follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "@raulmoracode/icons 1.0.2"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Describe the actual behavior, expected behavior and the smallest reproduction you can provide.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, React version, package manager and bundler when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Links, logs or screenshots that help explain the problem.

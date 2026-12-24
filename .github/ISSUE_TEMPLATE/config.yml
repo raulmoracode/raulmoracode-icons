@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/raulmoracode/raulmoracode-icons/security/advisories/new
+    about: Report security issues privately; never open a public issue with exploit details.
+  - name: Releases and changelog
+    url: https://github.com/raulmoracode/raulmoracode-icons/blob/main/CHANGELOG.md
+    about: Check the release history before requesting a change.
