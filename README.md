@@ -136,6 +136,13 @@ interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 }
 ```
 
+The `IconProps` type is exported from the package root for typing wrappers and custom
+icon components:
+
+```ts
+import type { IconProps } from "@raulmoracode/icons";
+```
+
 | Prop | Type | Default | Behavior |
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Sets both `width` and `height` on the `<svg>`. |

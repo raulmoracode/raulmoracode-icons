@@ -87,12 +87,14 @@ async function collectIcons() {
 }
 
 function buildIndex(groups) {
-  return `${groups
-    .map(
-      (group) =>
-        `//${group.label}\n${group.icons.map((icon) => `export { ${icon.component} } from '${icon.path}';`).join('\n')}`
-    )
-    .join('\n\n')}\n`;
+  return `export type { IconProps } from './types.js';
+
+${groups
+  .map(
+    (group) =>
+      `//${group.label}\n${group.icons.map((icon) => `export { ${icon.component} } from '${icon.path}';`).join('\n')}`
+  )
+  .join('\n\n')}\n`;
 }
 
 function buildPackageExports(groups) {

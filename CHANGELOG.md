@@ -17,6 +17,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   plugin set and the skills catalog (`https://skills.raulmoracode.com`) (#25).
 - `Repo` icon (#45).
 - `Link` icon, replacing `Chain` (#55).
+- Export the `IconProps` type from the package root (#83).
 
 ### Changed
 
