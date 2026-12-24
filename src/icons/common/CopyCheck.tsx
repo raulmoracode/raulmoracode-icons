@@ -1,5 +1,5 @@
 /** Copy with check */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function CopyCheck({
   size = 24,

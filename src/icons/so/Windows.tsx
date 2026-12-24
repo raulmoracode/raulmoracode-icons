@@ -1,5 +1,5 @@
 /** Windows logo */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Windows({
   size = 24,

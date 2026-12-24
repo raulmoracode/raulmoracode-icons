@@ -1,5 +1,5 @@
 /** Chain link */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Link({
   size = 24,

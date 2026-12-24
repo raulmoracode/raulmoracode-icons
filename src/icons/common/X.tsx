@@ -1,5 +1,5 @@
 /** Cross */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function X({
   size = 24,
