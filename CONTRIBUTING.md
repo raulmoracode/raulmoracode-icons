@@ -121,8 +121,8 @@ the generated files are stale.
          strokeLinejoin="round"
          className={className || 'size-4'}
          style={style}
-         {...props}
          aria-hidden="true"
+         {...props}
        >
          {/* paths */}
        </svg>

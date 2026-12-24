@@ -20,8 +20,8 @@ export function Share({
       strokeLinejoin="round"
       className={className || 'size-4'}
       style={style}
-      {...props}
       aria-hidden="true"
+      {...props}
     >
       <path d="M18 22A2 2 0 0 0 20 20" />
       <path d="M4 20A2 2 0 0 0 6 22" />
