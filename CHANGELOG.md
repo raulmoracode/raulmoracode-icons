@@ -11,47 +11,41 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-Nothing pending yet.
-
-## [2.0.0] - 2026-12-24
-
 ### Added
 
 - OpenCode project configuration in `.opencode/opencode.json` with the raulmoracode
   plugin set and the skills catalog (`https://skills.raulmoracode.com`) (#25).
-- `Repo` icon (#41).
-- `Link` icon, replacing `Chain` (#41).
-- Release policy in `docs/RELEASING.md` with SemVer rules, `latest`/`next` channels,
-  immutable release identity and rollback guidance (#39).
-- Gated tag-triggered `.github/workflows/publish.yml` that validates tag, package
-  version, unpublished version, CHANGELOG section, main ancestry and green CI, verifies
-  build and tarball contents, publishes with provenance to `latest`/`next`, checks npm
-  `gitHead` and a clean install, and creates a GitHub Release (#39).
-- Full project documentation set: expanded `README.md`, `ARQUITECTURA.md`,
-  `CONTRIBUTING.md`, `AGENTS.md`, `SECURITY.md` and `CHANGELOG.md` (#32, #33, #34, #35,
-  #36, #37).
+- `Repo` icon (#45).
+- `Link` icon, replacing `Chain` (#55).
+- Export the `IconProps` type from the package root (#83).
 
 ### Changed
 
 - `Website`, `Star`, `Github` and `Mail` icons updated with new filled SVG artwork
-  (#41).
-- Versioning re-baselined at `2.0.0` under the release policy; `1.0.2` is the frozen
-  last stable 1.x release for rollback.
-- CI no longer publishes directly from `ci.yml`; tags are handled only by
-  `publish.yml` (#39).
+  (#47, #49, #51, #53).
 
 ### Removed
 
 - **Breaking:** the `Chain` icon, its `Chain` export and the `@raulmoracode/icons/Chain`
-  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#41).
+  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#55);
+  see [docs/MIGRATION.md](docs/MIGRATION.md) for the upgrade guide.
 
-### Migration from 1.x
+### Fixed
 
-- Replace `import { Chain } from "@raulmoracode/icons"` with
-  `import { Link } from "@raulmoracode/icons"`.
-- Replace the `@raulmoracode/icons/Chain` subpath with `@raulmoracode/icons/Link`.
-- `1.0.2` remains installable as the last stable 1.x release; `2.0.0` is the new major
-  line.
+- Icons now honor caller overrides for `aria-hidden` and forward accessibility/SVG
+  props as documented (#59).
+- Generated declaration files use ESM-compatible `.js` relative specifiers and are
+  verified after every build (#61).
+- Registry generator handles multi-line JSDoc, extra whitespace, duplicate/missing
+  README markers and duplicate components with clear errors (#69).
+- `pnpm run build` cleans `dist/` before compiling so stale outputs cannot survive
+  (#81); `IconProps` is exported from the package root (#83).
+
+### Security
+
+- Updated dev dependencies to patched releases (`vite`, `vitest`,
+  `@vitest/coverage-v8`, `jsdom`, transitive `source-map-js`) and added
+  `pnpm audit --audit-level=high` to CI plus Dependabot configuration (#63).
 
 ## [1.0.2] - 2026-10-02
 
@@ -112,8 +106,7 @@ Nothing pending yet.
 - Biome linting and formatting configuration.
 - GitHub Actions CI workflow that runs checks and publishes tagged releases.
 
-[Unreleased]: https://github.com/raulmoracode/raulmoracode-icons/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/raulmoracode/raulmoracode-icons/compare/v1.0.2...v2.0.0
+[Unreleased]: https://github.com/raulmoracode/raulmoracode-icons/compare/v1.0.2...HEAD
 [1.0.2]: https://github.com/raulmoracode/raulmoracode-icons/releases/tag/v1.0.2
 [1.0.1]: https://github.com/raulmoracode/raulmoracode-icons/releases/tag/v1.0.1
 [1.1.0]: https://github.com/raulmoracode/raulmoracode-icons/releases/tag/v1.1.0

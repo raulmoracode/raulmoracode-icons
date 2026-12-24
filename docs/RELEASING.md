@@ -2,7 +2,7 @@
 
 This document is the authoritative policy for versions, releases, publishing and
 rollback of the package. The publish workflow and `CHANGELOG.md` enforce it. It follows
-the same release model as `@raulmoracode/create`.
+the same release model as [`@raulmoracode/create`](https://github.com/raulmoracode/raulmoracode-create).
 
 ## 1. SemVer is the contract
 
@@ -43,12 +43,12 @@ version.
 
 ## 4. Branch, PR and commit convention
 
-- Branch: `release/<issue>-X.Y.Z` (or `release/X.Y.Z` when no issue is involved).
+- Branch: `release/<issue>-X.Y.Z`.
 - One release pull request titled `chore(release): X.Y.Z` containing:
   - the version bump in `package.json`,
   - `CHANGELOG.md`: move `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, leave `Unreleased`
     empty, update the comparison links,
-  - version references in docs (`README.md`, `AGENTS.md`, `ARQUITECTURE.md`,
+  - version references in docs (`README.md`, `AGENTS.md`, `ARCHITECTURE.md`,
     `CONTRIBUTING.md`, `SECURITY.md`, this document).
 - After the PR is merged to `main` with CI green: create the annotated tag `vX.Y.Z` on
   that commit and push it. Pushing the tag and publishing require explicit
@@ -56,7 +56,8 @@ version.
 
 ## 5. Publish workflow gates
 
-`.github/workflows/publish.yml` refuses to publish unless all of these hold:
+`.github/workflows/publish.yml` refuses to publish unless all of these hold. CI and
+publish use Node.js 24 from `.nvmrc` and pnpm 12.30.1 from `packageManager`.
 
 1. The tag matches `vX.Y.Z` or `vX.Y.Z-rc.N`.
 2. The tag and `package.json` report the same version.
@@ -64,9 +65,9 @@ version.
 4. `CHANGELOG.md` contains a `## [<version>]` section.
 5. The tagged commit is an ancestor of `main` and the required CI check (`test`) is
    green on that commit.
-6. Frozen install, `generate:check`, `check`, `test` and `build` pass; `dist/index.js`
-   and `dist/index.d.ts` exist and the compiled exports match the subpath exports in
-   `package.json`.
+6. Frozen install, `pnpm audit --audit-level=high`, `generate:check`, `check`,
+   `typecheck`, `test:coverage` and `build` pass; `dist/index.js` and `dist/index.d.ts`
+   exist and the compiled exports match the subpath exports in `package.json`.
 7. The tarball ships `dist/index.js`, `dist/index.d.ts`, `package.json`, `README.md`
    and `LICENSE`; the tarball SHA-256 is recorded.
 8. The package is published with `--provenance --access public` and `--tag latest`
@@ -77,20 +78,24 @@ version.
 10. The job summary records version, tag, commit, tarball checksum, dist-tag and
     result, and a GitHub Release is created from the changelog section.
 
-`.github/workflows/ci.yml` runs the regular checks (`generate:check`, `check`, `test`,
-`build`) on pushes to `main` and on pull requests. Tags are handled only by
-`publish.yml`.
+`.github/workflows/ci.yml` runs `pnpm audit --audit-level=high`, `generate:check`,
+`check`, `typecheck`, `test:coverage` and `build` on pushes to `main` and pull requests.
+Tags are handled only by `publish.yml`.
 
 ## 6. Checklist
+
+Use Node.js 24 and pnpm 12 (pinned by `.nvmrc` and `packageManager`).
 
 ```bash
 # 1. Prepare the release on a branch (release/<issue>-X.Y.Z)
 #    - bump package.json version
 #    - move [Unreleased] to [X.Y.Z] - YYYY-MM-DD in CHANGELOG.md
 #    - update version references in docs
+pnpm audit --audit-level=high
 pnpm run generate:check
 pnpm run check
-pnpm test
+pnpm run typecheck
+pnpm run test:coverage
 pnpm run build
 # 2. Open the release PR, wait for green CI, merge it
 # 3. Tag and push (explicit authorization required)
@@ -139,9 +144,9 @@ For a bad pre-release, move `next` to the previous RC or to the stable release w
 
 ## 9. Current policy state
 
-- `2.0.0` is the current stable release under this policy: it starts the new release
-  line, closes the legacy 1.x line and re-baselines the package at `2.0.0` (see
-  `CHANGELOG.md`).
+- `2.0.0` is the first release of the new release line under this policy: it closes the
+  legacy 1.x line and re-baselines the package at `2.0.0` (see `CHANGELOG.md` and
+  [ADR 0002](adr/0002-versioning-rebaseline-2.0.0.md)).
 - `1.0.2` is frozen as the last stable 1.x release for rollback; no new features are
   planned on 1.x.
 - The legacy history is recorded and not rewritten: the `v1.1.0` git tag was never

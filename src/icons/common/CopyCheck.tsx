@@ -1,5 +1,5 @@
 /** Copy with check */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function CopyCheck({
   size = 24,
@@ -20,8 +20,8 @@ export function CopyCheck({
       strokeLinejoin="round"
       className={className || 'size-4'}
       style={style}
-      {...props}
       aria-hidden="true"
+      {...props}
     >
       <path d="m12 15 2 2 4-4" />
       <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />

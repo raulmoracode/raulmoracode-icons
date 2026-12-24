@@ -6,6 +6,7 @@ conventions, how to add or update an icon, and the Git workflow used in this rep
 ## Before you start
 
 - Search the existing issues and pull requests before opening a new one.
+- By participating you agree to follow the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - Security vulnerabilities must never be reported in a public issue. Follow
   [SECURITY.md](SECURITY.md) and use GitHub private vulnerability reporting.
 - Keep each pull request focused on one logical change. Split unrelated work into
@@ -13,8 +14,8 @@ conventions, how to add or update an icon, and the Git workflow used in this rep
 
 ## Requirements
 
-- Node.js 22 (the version used in CI).
-- pnpm 9 (the version used in CI). The repository tracks `pnpm-workspace.yaml` and
+- Node.js 24 (pinned in `.nvmrc`; the version used in CI).
+- pnpm 12 (`packageManager` in `package.json`; the version used in CI). The repository tracks `pnpm-workspace.yaml` and
   `pnpm-lock.yaml`; use pnpm rather than npm or yarn so the lockfile stays in sync.
 - Git and a GitHub account.
 
@@ -30,21 +31,24 @@ pnpm install
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Compiles `src/` into `dist/` with `tsc` (ESM JavaScript, `.d.ts`, declaration maps). |
+| `pnpm run build` | Cleans `dist/` and compiles `src/` with `tsc` (ESM JavaScript, `.d.ts`, declaration maps). |
 | `pnpm run generate` | Regenerates `src/index.ts`, `package.json` `exports` and the generated blocks in `README.md`. |
 | `pnpm run generate:check` | Verifies generated files are up to date without writing; fails on drift. Runs in CI. |
 | `pnpm run check` | Runs Biome lint and format checks. |
+| `pnpm run typecheck` | Typechecks source and test files with `tsconfig.test.json`. |
 | `pnpm run format` | Formats files with Biome (`biome format --write .`). |
 | `pnpm test` | Runs the Vitest suite once. |
+| `pnpm run test:coverage` | Runs Vitest with V8 coverage thresholds. |
 | `pnpm run test:watch` | Runs Vitest in watch mode. |
-| `pnpm run prepublishOnly` | Runs the build before publishing (used by the release job). |
+| `pnpm run prepublishOnly` | Runs the build before publishing; npm triggers it automatically during `npm publish`. |
 
 Before opening a pull request, run the same checks as CI:
 
 ```bash
 pnpm run generate:check
 pnpm run check
-pnpm run test
+pnpm run typecheck
+pnpm run test:coverage
 pnpm run build
 ```
 
@@ -65,12 +69,13 @@ pnpm run build
 - `.github/workflows/publish.yml` - tag-triggered npm publish workflow with release gates.
 - `docs/RELEASING.md` - release policy, publish gates, checklist and rollback.
 
-See [ARQUITECTURE.md](ARQUITECTURE.md) for the full architecture.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full architecture.
 
 ## Code style
 
-- Biome 2.5 is the formatter and linter. Its configuration in `biome.json` enforces
-  2-space indentation, single quotes, semicolons and `es5` trailing commas.
+- Biome 2.6.11 is the formatter and linter. Its configuration in `biome.json` enforces
+  2-space indentation, single quotes, semicolons and `es5` trailing commas. Markdown
+  files are excluded from formatting via the `*.md` override in `biome.json`.
 - Use TypeScript with strict typing. Icon components are named function exports; do not
   use default exports.
 - Keep code comments rare and meaningful; describe intent or constraints rather than
@@ -100,7 +105,7 @@ the generated files are stale.
    existing icon:
 
    ```tsx
-   import type { IconProps } from '../../types';
+   import type { IconProps } from '../../types.js';
 
    export function Example({
      size = 24,
@@ -121,8 +126,8 @@ the generated files are stale.
          strokeLinejoin="round"
          className={className || 'size-4'}
          style={style}
-         {...props}
          aria-hidden="true"
+         {...props}
        >
          {/* paths */}
        </svg>
@@ -142,7 +147,8 @@ the generated files are stale.
 5. Run `pnpm run generate`. This updates `src/index.ts`, the `exports` map in
    `package.json` and the README blocks. Commit those generated changes together with the
    icon and test files.
-6. Run `pnpm run generate:check`, `pnpm run check`, `pnpm test` and `pnpm run build`.
+6. Run `pnpm run generate:check`, `pnpm run check`, `pnpm run typecheck`,
+   `pnpm run test:coverage` and `pnpm run build`.
 
 Two icons can be added in parallel branches without conflicting because they do not edit
 shared registration files by hand; the generator resolves the registration after merge.
@@ -216,8 +222,9 @@ Label the issue and pull request using the repository's catalog labels:
 - marks (`breaking-change`, `needs-migration`, `ai-assisted`) only when the diff or a
   declaration supports them.
 
-Every required CI check (`generate:check`, `check`, `test`, `build`) must pass before
-merge. Do not change generated files or push unrelated changes to make checks pass.
+Every required CI check (`generate:check`, `check`, `typecheck`, `test:coverage`,
+`build`) must pass before merge. Do not change generated files or push unrelated changes
+to make checks pass.
 
 ## Issues
 
@@ -239,14 +246,15 @@ Releases follow [docs/RELEASING.md](docs/RELEASING.md). In short:
    - move `[Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, leave `Unreleased` empty and
      update the comparison links;
    - update version references in the docs (`README.md`, `AGENTS.md`,
-     `ARQUITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/RELEASING.md`).
+     `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/RELEASING.md`).
 3. Merge the release PR with green CI. Pushing tags requires explicit authorization:
    create the annotated tag `vX.Y.Z` on the release commit on `main` and push it.
 4. `.github/workflows/publish.yml` then validates the tag, version, CHANGELOG section,
-   main ancestry and green `test` check, runs `generate:check`, `check`, `test` and
-   `build`, verifies the build and tarball contents, publishes to npm with provenance
-   (`latest` for stable, `next` for `X.Y.Z-rc.N`), checks npm `gitHead` and a clean
-   install, and creates a GitHub Release from the changelog section.
+   main ancestry and green `test` check, runs `generate:check`, `check`, `typecheck`,
+   `test:coverage` and `build`, verifies the build and tarball contents, publishes to
+   npm with provenance (`latest` for stable, `next` for `X.Y.Z-rc.N`), checks npm
+   `gitHead` and a clean install, and creates a GitHub Release from the changelog
+   section.
 
 Major releases are published first as a release candidate (`vX.Y.Z-rc.N` tag, `next`
 dist-tag), installed and validated from npm, and only then published as stable on

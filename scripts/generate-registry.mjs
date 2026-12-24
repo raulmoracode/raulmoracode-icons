@@ -13,38 +13,70 @@ const GROUPS = [
   { dir: 'common', label: 'COMMON', title: 'Common' },
 ];
 
+function extractDescription(source) {
+  const match = source.match(/\/\*\*([\s\S]*?)\*\//);
+  if (!match) return null;
+
+  const description = match[1]
+    .split('\n')
+    .map((line) => line.replace(/^\s*\*\s?/, '').trim())
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return description.length > 0 ? description : null;
+}
+
 async function collectIcons() {
   const groups = [];
+  const seenComponents = new Map();
 
   for (const group of GROUPS) {
-    const files = await readdir(join(ICONS_DIR, group.dir));
+    let files;
+    try {
+      files = await readdir(join(ICONS_DIR, group.dir));
+    } catch (error) {
+      if (error?.code === 'ENOENT') {
+        throw new Error(
+          `Icon group directory not found: ${group.dir} (${join(ICONS_DIR, group.dir)})`
+        );
+      }
+      throw error;
+    }
+
     const icons = [];
 
     for (const file of files.sort()) {
       if (!file.endsWith('.tsx') || file.endsWith('.test.tsx')) continue;
 
       const source = await readFile(join(ICONS_DIR, group.dir, file), 'utf8');
-      const component = source.match(/export function (\w+)\(/)?.[1];
+      const baseName = file.replace(/\.tsx$/, '');
+      const component = source.match(/^export\s+function\s+(\w+)\s*\(/m)?.[1];
 
       if (!component) {
         throw new Error(`No exported component found in ${group.dir}/${file}`);
       }
 
-      if (component !== file.replace(/\.tsx$/, '')) {
+      if (component !== baseName) {
         throw new Error(
-          `${group.dir}/${file} must export a component named ${file.replace(/\.tsx$/, '')}`
+          `${group.dir}/${file} must export a component named ${baseName}`
         );
       }
 
-      const description = source.match(/\/\*\*\s*([^/*][\s\S]*?)\s*\*\//)?.[1];
+      const previous = seenComponents.get(component);
+      if (previous) {
+        throw new Error(
+          `Duplicate icon component "${component}" found in ${previous} and ${group.dir}/${file}`
+        );
+      }
+      seenComponents.set(component, `${group.dir}/${file}`);
 
       icons.push({
         component,
-        file: file.replace(/\.tsx$/, ''),
-        path: `./icons/${group.dir}/${file.replace(/\.tsx$/, '')}.js`,
-        description: description
-          ? description.replace(/\s+/g, ' ').trim()
-          : null,
+        file: baseName,
+        path: `./icons/${group.dir}/${baseName}.js`,
+        description: extractDescription(source),
       });
     }
 
@@ -55,12 +87,14 @@ async function collectIcons() {
 }
 
 function buildIndex(groups) {
-  return `${groups
-    .map(
-      (group) =>
-        `//${group.label}\n${group.icons.map((icon) => `export { ${icon.component} } from '${icon.path}';`).join('\n')}`
-    )
-    .join('\n\n')}\n`;
+  return `export type { IconProps } from './types.js';
+
+${groups
+  .map(
+    (group) =>
+      `//${group.label}\n${group.icons.map((icon) => `export { ${icon.component} } from '${icon.path}';`).join('\n')}`
+  )
+  .join('\n\n')}\n`;
 }
 
 function buildPackageExports(groups) {
@@ -108,10 +142,21 @@ function buildIconList(group) {
 function replaceBlock(content, id, body) {
   const start = `<!-- ${id}:start -->`;
   const end = `<!-- ${id}:end -->`;
+
+  for (const marker of [start, end]) {
+    const count = content.split(marker).length - 1;
+    if (count === 0) {
+      throw new Error(`README.md is missing the ${start} ... ${end} block`);
+    }
+    if (count > 1) {
+      throw new Error(`README.md has duplicate ${marker} markers`);
+    }
+  }
+
   const startIndex = content.indexOf(start);
   const endIndex = content.indexOf(end);
 
-  if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
+  if (endIndex < startIndex) {
     throw new Error(`README.md is missing the ${start} ... ${end} block`);
   }
 
@@ -188,4 +233,7 @@ async function main() {
   console.log(`Generated: ${stale.join(', ')}`);
 }
 
-main();
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

@@ -6,20 +6,26 @@ on:
       - "v*"
 
 permissions:
-  contents: write
-  checks: read
-  id-token: write
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      checks: read
+      id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Validate tag is semver
         id: tag
@@ -66,6 +72,8 @@ jobs:
           fi
 
       - name: Verify tag is on main with green CI
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git fetch --no-tags origin main
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
@@ -82,19 +90,20 @@ jobs:
           done
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Audit dependencies
+        run: pnpm audit --audit-level=high
 
       - name: Check generated registry
         run: pnpm run generate:check
@@ -102,8 +111,11 @@ jobs:
       - name: Check lint and formatting
         run: pnpm run check
 
+      - name: Typecheck
+        run: pnpm run typecheck
+
       - name: Test
-        run: pnpm test
+        run: pnpm run test:coverage
 
       - name: Build
         run: pnpm run build
@@ -244,6 +256,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version="${{ steps.tag.outputs.version }}"
           notes_file="$RUNNER_TEMP/release-notes.md"

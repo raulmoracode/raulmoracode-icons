@@ -3,8 +3,8 @@
 ## Supported versions
 
 Security fixes are provided for the latest published major version of
-`@raulmoracode/icons` (currently `2.x`). The legacy 1.x line is frozen at `1.0.2` and
-receives only critical hotfixes, as described in [docs/RELEASING.md](docs/RELEASING.md).
+`@raulmoracode/icons`. The legacy 1.x line is frozen at `1.0.2` and receives only
+critical hotfixes, as described in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Reporting a vulnerability
 

@@ -2,21 +2,21 @@
 
 Repository-specific instructions for AI coding agents working on `@raulmoracode/icons`.
 It complements [CONTRIBUTING.md](CONTRIBUTING.md) and
-[ARQUITECTURE.md](ARQUITECTURE.md); when they disagree with this file, follow this file
+[ARCHITECTURE.md](ARCHITECTURE.md); when they disagree with this file, follow this file
 for agent behavior and update the docs together.
 
 ## Project snapshot
 
-- **Package:** `@raulmoracode/icons`, version `2.0.0` in `package.json`, MIT license,
+- **Package:** `@raulmoracode/icons`, version `1.0.2` in `package.json`, MIT license,
   published to the public npm registry.
 - **What it is:** a React 19 SVG icon library written in TypeScript and built as native
   ESM. It currently ships 14 icons in three groups: `enterprise` (`Apple`, `Github`),
   `so` (`Linux`, `Windows`) and `common` (`Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`,
   `Repo`, `Share`, `Star`, `Website`, `X`).
 - **Dependencies:** `react` is a peer dependency (`^19.0.0`); there are no runtime
-  dependencies. Dev tooling: TypeScript 7, Vitest 5, Biome 2.5, Vite 8, Testing Library.
-- **Package manager:** pnpm. `pnpm-workspace.yaml` and `pnpm-lock.yaml` are tracked; CI
-  uses pnpm 9 and Node.js 22.
+  dependencies. Dev tooling: TypeScript 7, Vitest 5, Biome 2.6.11, Vite 8, Testing Library.
+- **Package manager:** pnpm 12 (`packageManager` in `package.json`). `pnpm-workspace.yaml`
+  and `pnpm-lock.yaml` are tracked; CI uses Node.js 24 from `.nvmrc` and pnpm 12.
 - **Generated files:** `src/index.ts`, the `exports` map in `package.json` and the
   generated blocks in `README.md` come from `scripts/generate-registry.mjs`.
 
@@ -25,12 +25,14 @@ for agent behavior and update the docs together.
 | Command | Purpose |
 | --- | --- |
 | `pnpm install` | Install dependencies from the lockfile. |
-| `pnpm run build` | Compile `src/` into gitignored `dist/` with `tsc`. |
+| `pnpm run build` | Clean `dist/` and compile `src/` with `tsc`. |
 | `pnpm run generate` | Regenerate `src/index.ts`, `package.json` `exports` and README blocks. |
 | `pnpm run generate:check` | Fail if generated files are stale (no writes). |
 | `pnpm run check` | Run Biome lint and format checks. |
+| `pnpm run typecheck` | Typecheck source and test files with `tsconfig.test.json`. |
 | `pnpm run format` | Format files with Biome (`biome format --write .`). |
 | `pnpm test` | Run the Vitest suite once. |
+| `pnpm run test:coverage` | Run Vitest with V8 coverage thresholds. |
 | `pnpm run test:watch` | Run Vitest in watch mode. |
 
 **Before declaring any change complete, run the CI sequence in this order:**
@@ -38,7 +40,8 @@ for agent behavior and update the docs together.
 ```bash
 pnpm run generate:check
 pnpm run check
-pnpm run test
+pnpm run typecheck
+pnpm run test:coverage
 pnpm run build
 ```
 
@@ -58,8 +61,8 @@ passed without observing it; state explicitly what was not run.
 - `.github/workflows/publish.yml` - gated npm publish workflow triggered by `v*` tags.
 - `docs/RELEASING.md` - authoritative release, publishing and rollback policy.
 - `.opencode/opencode.json` - project OpenCode plugins and skills catalog (dev tooling).
-- `README.md`, `ARQUITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md` -
-  project docs.
+- `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
+  `SECURITY.md` - project docs.
 
 ## Hard rules
 
@@ -80,7 +83,7 @@ commit the regenerated files. CI fails on drift through `pnpm run generate:check
 - File `src/icons/<group>/<Name>.tsx` must export a named function named exactly `<Name>`;
   the generator throws otherwise. Do not add default exports.
 - Keep the `IconProps` defaults and behavior: `size = 24`, `color = 'currentColor'`,
-  square `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` is `0 0 16 16`,
+  `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` is `0 0 16 16`,
   `Linux` is `0 0 448 512`), `width`/`height` from `size`.
 - `className` falls back to a Tailwind class (usually `size-4`; `Apple` uses
   `size-4 shrink-0`) when omitted; `style` is forwarded; `aria-hidden="true"` is the
@@ -114,7 +117,8 @@ and adding `<!-- icons-<group>:start -->` / `<!-- icons-<group>:end -->` markers
 ## Code style
 
 - Formatting is enforced by Biome (`biome.json`): 2-space indentation, single quotes,
-  semicolons, `es5` trailing commas. Run `pnpm run check` / `pnpm run format`.
+  semicolons, `es5` trailing commas. Markdown files are excluded from Biome formatting
+  through the `*.md` override in `biome.json`. Run `pnpm run check` / `pnpm run format`.
 - TypeScript is strict (`tsconfig.json`), with `isolatedModules`. Source is ESM;
   generated imports use explicit `.js` extensions.
 - Use named exports; keep one component per icon file.
@@ -151,7 +155,7 @@ the user explicitly asks for that specific action.
 ## Documentation discipline
 
 When a change alters behavior, scripts, tooling, release steps or conventions, update the
-affected docs in the same change: `README.md`, `ARQUITECTURE.md`, `CONTRIBUTING.md`,
+affected docs in the same change: `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`,
 `docs/RELEASING.md`, `CHANGELOG.md` (for user-visible changes, under `[Unreleased]`) or
 this file. Do not leave docs contradicting the code.
 

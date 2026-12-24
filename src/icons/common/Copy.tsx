@@ -1,4 +1,5 @@
-import type { IconProps } from '../../types';
+/** Overlapping pages */
+import type { IconProps } from '../../types.js';
 
 export function Copy({
   size = 24,
@@ -19,8 +20,8 @@ export function Copy({
       strokeLinejoin="round"
       className={className || 'size-4'}
       style={style}
-      {...props}
       aria-hidden="true"
+      {...props}
     >
       <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
       <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
