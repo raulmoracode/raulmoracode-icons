@@ -13,8 +13,8 @@ conventions, how to add or update an icon, and the Git workflow used in this rep
 
 ## Requirements
 
-- Node.js 22 (the version used in CI).
-- pnpm 9 (the version used in CI). The repository tracks `pnpm-workspace.yaml` and
+- Node.js 24 (pinned in `.nvmrc`; the version used in CI).
+- pnpm 12 (`packageManager` in `package.json`; the version used in CI). The repository tracks `pnpm-workspace.yaml` and
   `pnpm-lock.yaml`; use pnpm rather than npm or yarn so the lockfile stays in sync.
 - Git and a GitHub account.
 
@@ -39,7 +39,7 @@ pnpm install
 | `pnpm test` | Runs the Vitest suite once. |
 | `pnpm run test:coverage` | Runs Vitest with V8 coverage thresholds. |
 | `pnpm run test:watch` | Runs Vitest in watch mode. |
-| `pnpm run prepublishOnly` | Runs the build before publishing (used by the release job). |
+| `pnpm run prepublishOnly` | Runs the build before publishing; npm triggers it automatically during `npm publish`. |
 
 Before opening a pull request, run the same checks as CI:
 
@@ -124,8 +124,8 @@ the generated files are stale.
          strokeLinejoin="round"
          className={className || 'size-4'}
          style={style}
-         {...props}
          aria-hidden="true"
+         {...props}
        >
          {/* paths */}
        </svg>

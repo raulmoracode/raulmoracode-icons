@@ -63,6 +63,8 @@ src/types.ts                       shared IconProps contract
 | `.github/workflows/ci.yml` | GitHub Actions `test` job for pushes to `main` and pull requests. |
 | `.github/workflows/publish.yml` | Tag-triggered npm publish workflow with release gates. |
 | `docs/RELEASING.md` | Authoritative release, publishing and rollback policy. |
+| `docs/MIGRATION.md` | Upgrade guide for breaking changes (`Chain` -> `Link`). |
+| `docs/adr/` | Architecture Decision Records; see [docs/adr/README.md](docs/adr/README.md). |
 | `package.json` | Package metadata, scripts, dependencies and generated `exports`. |
 | `tsconfig.json` | TypeScript compiler configuration for the library build. |
 | `vitest.config.ts` | Test runner configuration (jsdom, React plugin, coverage). |
@@ -86,7 +88,7 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
 2. The component accepts `IconProps` from `src/types.ts`, which extends
    `SVGAttributes<SVGSVGElement>` with `size?: number | string` and `color?: string`.
 3. Defaults: `size = 24`, `color = 'currentColor'`, `width`/`height` set from `size`,
-   and a square `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` uses
+   and a `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` uses
    `0 0 16 16` and `Linux` uses `0 0 448 512`).
 4. `className` is applied to the `<svg>`; when omitted, the icon supplies its own
    Tailwind fallback class (usually `size-4`; `Apple` uses `size-4 shrink-0`).
@@ -108,8 +110,9 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
 
 ## Public API and packaging
 
-- **Entry point:** `src/index.ts` exports every icon as a named export. `tsc` compiles
-  `src/` into `dist/`, producing `dist/index.js`, `dist/index.d.ts` and declaration maps.
+- **Entry point:** `src/index.ts` exports every icon as a named export and re-exports
+  the `IconProps` type from `./types.js`. `tsc` compiles `src/` into `dist/`, producing
+  `dist/index.js`, `dist/index.d.ts` and declaration maps.
 - **`package.json`:** `"type": "module"`, `main`/`module` point to `./dist/index.js`,
   `types` to `./dist/index.d.ts`, `sideEffects` is `false`, and `files` publishes only
   `dist`, `LICENSE` and `README.md`, plus `package.json` by default.
@@ -185,8 +188,8 @@ files in sync with `src/icons`.
 
 ## CI/CD and release flow
 
-`.github/workflows/ci.yml` defines one job on GitHub Actions (Ubuntu, Node 22, pnpm 9,
-pnpm cache) with `contents: read` permissions:
+`.github/workflows/ci.yml` defines one job on GitHub Actions (Ubuntu, Node 24 from
+`.nvmrc`, pnpm 12 from `packageManager`, pnpm cache) with `contents: read` permissions:
 
 - **`test`** runs on `push` to `main` and `pull_request` to `main`: checkout, pnpm
   setup, Node setup, `pnpm install --frozen-lockfile`, then `pnpm run generate:check`,

@@ -15,8 +15,8 @@ for agent behavior and update the docs together.
   `Repo`, `Share`, `Star`, `Website`, `X`).
 - **Dependencies:** `react` is a peer dependency (`^19.0.0`); there are no runtime
   dependencies. Dev tooling: TypeScript 7, Vitest 5, Biome 2.5, Vite 8, Testing Library.
-- **Package manager:** pnpm. `pnpm-workspace.yaml` and `pnpm-lock.yaml` are tracked; CI
-  uses pnpm 9 and Node.js 22.
+- **Package manager:** pnpm 12 (`packageManager` in `package.json`). `pnpm-workspace.yaml`
+  and `pnpm-lock.yaml` are tracked; CI uses Node.js 24 from `.nvmrc` and pnpm 12.
 - **Generated files:** `src/index.ts`, the `exports` map in `package.json` and the
   generated blocks in `README.md` come from `scripts/generate-registry.mjs`.
 
@@ -83,7 +83,7 @@ commit the regenerated files. CI fails on drift through `pnpm run generate:check
 - File `src/icons/<group>/<Name>.tsx` must export a named function named exactly `<Name>`;
   the generator throws otherwise. Do not add default exports.
 - Keep the `IconProps` defaults and behavior: `size = 24`, `color = 'currentColor'`,
-  square `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` is `0 0 16 16`,
+  `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` is `0 0 16 16`,
   `Linux` is `0 0 448 512`), `width`/`height` from `size`.
 - `className` falls back to a Tailwind class (usually `size-4`; `Apple` uses
   `size-4 shrink-0`) when omitted; `style` is forwarded; `aria-hidden="true"` is the
