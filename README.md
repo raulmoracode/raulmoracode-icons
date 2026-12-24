@@ -10,7 +10,8 @@ written in TypeScript, built as ESM with type declarations, and published to npm
 - **Zero runtime dependencies:** `react` is a peer dependency only.
 - **Generated catalog:** the barrel file, `package.json` subpath exports and the icon
   blocks in this README are generated from `src/icons` and checked in CI.
-- **Consistent defaults:** 24x24 viewBox, `currentColor`, decorative by default.
+- **Consistent defaults:** square `viewBox` sized to each artwork, `currentColor`,
+  decorative by default.
 
 ## Requirements
 
@@ -85,8 +86,9 @@ Icons are grouped by purpose:
 - **SO:** operating-system logos.
 - **Common:** general UI glyphs.
 
-Most icons use stroke-based paths, while the Enterprise and SO logos and `Website` use
-filled paths. Both styles inherit `currentColor` by default.
+The Enterprise and SO icons as well as `Link`, `Mail`, `Repo`, `Star` and `Website`
+use filled paths; `Copy`, `CopyCheck`, `Globe`, `Share` and `X` use stroke-based paths.
+Both styles inherit `currentColor` by default.
 
 ### Enterprise
 
@@ -136,11 +138,12 @@ interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Sets both `width` and `height` on the `<svg>`. |
 | `color` | `string` | `'currentColor'` | Used as `stroke` for stroke icons and as `fill` for filled icons. |
-| `className` | `string` | Tailwind fallback | Applied to the `<svg>`. When omitted, icons fall back to `size-4`, plus `shrink-0` for filled icons. |
+| `className` | `string` | Tailwind fallback | Applied to the `<svg>`. When omitted, each icon supplies its own Tailwind fallback class (usually `size-4`; `Apple` uses `size-4 shrink-0`). |
 | `style` | `React.CSSProperties` | - | Inline style applied to the `<svg>`. |
 | other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
 
-Every icon renders with `viewBox="0 0 24 24"` and `aria-hidden="true"`.
+Every icon renders with a square `viewBox` sized to its artwork (usually
+`0 0 24 24`) and `aria-hidden="true"`.
 
 ## Accessibility
 
