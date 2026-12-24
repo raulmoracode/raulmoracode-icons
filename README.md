@@ -10,7 +10,7 @@ written in TypeScript, built as ESM with type declarations, and published to npm
 - **Zero runtime dependencies:** `react` is a peer dependency only.
 - **Generated catalog:** the barrel file, `package.json` subpath exports and the icon
   blocks in this README are generated from `src/icons` and checked in CI.
-- **Consistent defaults:** square `viewBox` sized to each artwork, `currentColor`,
+- **Consistent defaults:** `viewBox` sized to each artwork, `currentColor`,
   decorative by default.
 
 ## Requirements
@@ -144,8 +144,8 @@ interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 | `style` | `React.CSSProperties` | - | Inline style applied to the `<svg>`. |
 | other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
 
-Every icon renders with a square `viewBox` sized to its artwork (usually
-`0 0 24 24`) and `aria-hidden="true"`.
+Every icon renders with a `viewBox` sized to its artwork (`0 0 24 24` for most icons,
+`0 0 16 16` for `Github` and `0 0 448 512` for `Linux`) and `aria-hidden="true"`.
 
 ## Accessibility
 
@@ -199,9 +199,9 @@ pnpm run generate:check
    the file name exactly, for example `export function Mail(`.
 2. Add `src/icons/<group>/<Name>.test.tsx` next to it, following an existing icon test
    (render, custom `size`, `color`, `className`, `style`, `viewBox` and `aria-hidden`).
-3. Add a single-line `/** Description */` JSDoc comment above the component if the name
-   is not self explanatory; it becomes the icon description in the README and must be
-   the first JSDoc block in the file.
+3. Add a single-line `/** Description */` JSDoc comment at the top of the file (before
+   the imports) if the name is not self explanatory; it becomes the icon description in the
+   README and must be the first JSDoc block in the file.
 4. Run `pnpm run generate` and commit the regenerated files.
 
 Never edit `src/index.ts`, the `exports` map in `package.json` or the generated README

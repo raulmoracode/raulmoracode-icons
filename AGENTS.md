@@ -80,7 +80,7 @@ commit the regenerated files. CI fails on drift through `pnpm run generate:check
 - File `src/icons/<group>/<Name>.tsx` must export a named function named exactly `<Name>`;
   the generator throws otherwise. Do not add default exports.
 - Keep the `IconProps` defaults and behavior: `size = 24`, `color = 'currentColor'`,
-  square `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` is `0 0 16 16`,
+  `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` is `0 0 16 16`,
   `Linux` is `0 0 448 512`), `width`/`height` from `size`.
 - `className` falls back to a Tailwind class (usually `size-4`; `Apple` uses
   `size-4 shrink-0`) when omitted; `style` is forwarded; `aria-hidden="true"` is the

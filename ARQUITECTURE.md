@@ -86,7 +86,7 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
 2. The component accepts `IconProps` from `src/types.ts`, which extends
    `SVGAttributes<SVGSVGElement>` with `size?: number | string` and `color?: string`.
 3. Defaults: `size = 24`, `color = 'currentColor'`, `width`/`height` set from `size`,
-   and a square `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` uses
+   and a `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` uses
    `0 0 16 16` and `Linux` uses `0 0 448 512`).
 4. `className` is applied to the `<svg>`; when omitted, the icon supplies its own
    Tailwind fallback class (usually `size-4`; `Apple` uses `size-4 shrink-0`).

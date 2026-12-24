@@ -2,7 +2,7 @@
 
 This document is the authoritative policy for versions, releases, publishing and
 rollback of the package. The publish workflow and `CHANGELOG.md` enforce it. It follows
-the same release model as `@raulmoracode/create`.
+the same release model as [`@raulmoracode/create`](https://github.com/raulmoracode/raulmoracode-create).
 
 ## 1. SemVer is the contract
 
@@ -43,7 +43,7 @@ version.
 
 ## 4. Branch, PR and commit convention
 
-- Branch: `release/<issue>-X.Y.Z` (or `release/X.Y.Z` when no issue is involved).
+- Branch: `release/<issue>-X.Y.Z`.
 - One release pull request titled `chore(release): X.Y.Z` containing:
   - the version bump in `package.json`,
   - `CHANGELOG.md`: move `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, leave `Unreleased`
