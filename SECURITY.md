@@ -2,13 +2,9 @@
 
 ## Supported versions
 
-Security fixes are provided for the latest published release line. At the time of
-writing, the current package version is `1.0.2`.
-
-| Version | Supported |
-| --- | --- |
-| `1.0.x` (latest `1.0.2`) | Yes |
-| Older releases | No |
+Security fixes are provided for the latest published major version of
+`@raulmoracode/icons`. The legacy 1.x line is frozen at `1.0.2` and receives only
+critical hotfixes, as described in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Reporting a vulnerability
 
@@ -44,9 +40,9 @@ Redact tokens, credentials, customer data and personal information before submit
 
 - The maintainer reviews the report, may ask for clarifying details and validates the
   impact. Response and fix timelines are best effort; no fixed response time is promised.
-- Once a fix is ready, it is released through the normal version-bump and `v*` tag
-  workflow so the CI publish job can build and publish the patched package with
-  provenance.
+- Once a fix is ready, it is released through the release PR and `v*` tag workflow in
+  [docs/RELEASING.md](docs/RELEASING.md), so the gated `.github/workflows/publish.yml`
+  workflow can build and publish the patched package with provenance.
 - Disclosure is coordinated with the reporter. A GitHub security advisory may be
   published when the fix is available, and the reporter can be credited unless they
   prefer to remain anonymous.
