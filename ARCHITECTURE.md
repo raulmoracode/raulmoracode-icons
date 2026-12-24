@@ -57,21 +57,28 @@ src/types.ts                       shared IconProps contract
 | `src/types.ts` | `IconProps` interface shared by every icon component. |
 | `src/index.ts` | Generated barrel exporting every icon component. |
 | `src/index.test.ts` | Registry consistency test: exported names must equal icon files. |
+| `src/generator.test.ts` | Deterministic fixture tests for `scripts/generate-registry.mjs`. |
+| `src/icons/contract.test.tsx` | Shared contract tests for icon defaults, `aria-hidden` overrides and prop forwarding. |
 | `src/test-setup.ts` | Vitest setup importing `@testing-library/jest-dom/vitest`. |
 | `scripts/generate-registry.mjs` | Node script that generates the barrel, exports and README blocks. |
+| `scripts/clean.mjs` | Removes `dist/` before each build. |
+| `scripts/check-declarations.mjs` | Verifies built `.d.ts` files use resolvable relative `.js` specifiers. |
 | `dist/` | Build output from `tsc` (cleaned before each build, gitignored). |
 | `.github/workflows/ci.yml` | GitHub Actions `test` job for pushes to `main` and pull requests. |
 | `.github/workflows/publish.yml` | Tag-triggered npm publish workflow with release gates. |
 | `.github/CODEOWNERS` | Default code owner for repository changes. |
+| `.github/dependabot.yml` | Weekly grouped npm and GitHub Actions update automation. |
 | `.github/ISSUE_TEMPLATE/` | Bug report / feature request forms and private-security contact link. |
 | `.github/pull_request_template.md` | Pull request structure aligned with the project conventions. |
 | `.editorconfig` | Shared editor settings (UTF-8, LF, 2 spaces, final newline). |
+| `.nvmrc` | Node.js 24 version pin used locally and by CI/publish. |
 | `CODE_OF_CONDUCT.md` | Community standards and reporting guidance. |
 | `docs/RELEASING.md` | Authoritative release, publishing and rollback policy. |
 | `docs/MIGRATION.md` | Upgrade guide for breaking changes (`Chain` -> `Link`). |
 | `docs/adr/` | Architecture Decision Records; see [docs/adr/README.md](docs/adr/README.md). |
 | `package.json` | Package metadata, scripts, dependencies and generated `exports`. |
 | `tsconfig.json` | TypeScript compiler configuration for the library build. |
+| `tsconfig.test.json` | TypeScript config for `pnpm run typecheck` over source and test files. |
 | `vitest.config.ts` | Test runner configuration (jsdom, React plugin, coverage). |
 | `biome.json` | Formatter and linter configuration. |
 | `pnpm-workspace.yaml` / `pnpm-lock.yaml` | Single-package pnpm workspace and lockfile. |
@@ -179,11 +186,13 @@ files in sync with `src/icons`.
 
 ## Lint, format and type safety
 
-- **Biome 2.5.14:** formatter with 2-space indentation, single quotes, `es5` trailing
+- **Biome 2.6.11:** formatter with 2-space indentation, single quotes, `es5` trailing
   commas and always-on semicolons; recommended lint preset with `noSvgWithoutTitle`
   disabled (icons are decorative and carry `aria-hidden`). Import organization is turned
   off. The `files` scope covers `src/**/*`, `scripts/**/*`, root `*.json`, `*.md`,
-  `*.yml` and `*.yaml`; unknown files are ignored.
+  `*.yml` and `*.yaml`; unknown files are ignored. The `overrides` entry for `*.md`
+  disables the formatter, so Markdown, including generated README blocks, is not
+  formatted by Biome. The configuration schema version is 2.6.11.
 - **Scripts:** `pnpm run check` runs `biome check .`; `pnpm run format` runs
   `biome format --write .`.
 - **TypeScript:** the build compiles `src/` in strict mode; tests and `src/test-setup.ts`

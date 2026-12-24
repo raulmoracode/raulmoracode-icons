@@ -73,8 +73,9 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full architecture.
 
 ## Code style
 
-- Biome 2.5 is the formatter and linter. Its configuration in `biome.json` enforces
-  2-space indentation, single quotes, semicolons and `es5` trailing commas.
+- Biome 2.6.11 is the formatter and linter. Its configuration in `biome.json` enforces
+  2-space indentation, single quotes, semicolons and `es5` trailing commas. Markdown
+  files are excluded from formatting via the `*.md` override in `biome.json`.
 - Use TypeScript with strict typing. Icon components are named function exports; do not
   use default exports.
 - Keep code comments rare and meaningful; describe intent or constraints rather than
@@ -104,7 +105,7 @@ the generated files are stale.
    existing icon:
 
    ```tsx
-   import type { IconProps } from '../../types';
+   import type { IconProps } from '../../types.js';
 
    export function Example({
      size = 24,
