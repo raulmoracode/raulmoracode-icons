@@ -1,7 +1,7 @@
 {
   "name": "@raulmoracode/icons",
   "version": "1.0.2",
-  "description": "Icon library for RaulMoraCode projects",
+  "description": "React 19 SVG icon library for RaulMoraCode projects",
   "license": "MIT",
   "author": "RaulMoraCode",
   "homepage": "https://github.com/raulmoracode/raulmoracode-icons",
@@ -12,6 +12,10 @@
   "keywords": [
     "icons",
     "react",
+    "react-components",
+    "svg",
+    "typescript",
+    "icon-library",
     "raulmoracode"
   ],
   "type": "module",
@@ -92,7 +96,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm run clean && tsc",
+    "build": "pnpm run clean && tsc && node scripts/check-declarations.mjs",
     "generate": "node scripts/generate-registry.mjs",
     "generate:check": "node scripts/generate-registry.mjs --check",
     "prepublishOnly": "pnpm run build",
@@ -100,6 +104,8 @@
     "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test:coverage": "vitest run --coverage",
     "clean": "node scripts/clean.mjs"
   },
   "peerDependencies": {
@@ -109,13 +115,22 @@
     "@biomejs/biome": "2.5.14",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.5",
     "@types/react": "19.3.0",
     "@vitejs/plugin-react": "6.1.1",
-    "@vitest/coverage-v8": "5.0.1",
-    "jsdom": "30.1.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "jsdom": "31.3.0",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "typescript": "7.0.2",
-    "vite": "^8.3.0",
-    "vitest": "5.0.1"
-  }
+    "vite": "8.3.7",
+    "vitest": "5.1.2"
+  },
+  "bugs": {
+    "url": "https://github.com/raulmoracode/raulmoracode-icons/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

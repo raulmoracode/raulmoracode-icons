@@ -17,6 +17,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   plugin set and the skills catalog (`https://skills.raulmoracode.com`) (#25).
 - `Repo` icon (#45).
 - `Link` icon, replacing `Chain` (#55).
+- Export the `IconProps` type from the package root (#83).
 
 ### Changed
 
@@ -26,7 +27,25 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Removed
 
 - **Breaking:** the `Chain` icon, its `Chain` export and the `@raulmoracode/icons/Chain`
-  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#55).
+  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#55);
+  see [docs/MIGRATION.md](docs/MIGRATION.md) for the upgrade guide.
+
+### Fixed
+
+- Icons now honor caller overrides for `aria-hidden` and forward accessibility/SVG
+  props as documented (#59).
+- Generated declaration files use ESM-compatible `.js` relative specifiers and are
+  verified after every build (#61).
+- Registry generator handles multi-line JSDoc, extra whitespace, duplicate/missing
+  README markers and duplicate components with clear errors (#69).
+- `pnpm run build` cleans `dist/` before compiling so stale outputs cannot survive
+  (#81); `IconProps` is exported from the package root (#83).
+
+### Security
+
+- Updated dev dependencies to patched releases (`vite`, `vitest`,
+  `@vitest/coverage-v8`, `jsdom`, transitive `source-map-js`) and added
+  `pnpm audit --audit-level=high` to CI plus Dependabot configuration (#63).
 
 ## [1.0.2] - 2026-10-02
 
