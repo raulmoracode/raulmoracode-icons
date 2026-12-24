@@ -178,7 +178,7 @@ The repository tracks `pnpm-lock.yaml` and `pnpm-workspace.yaml`.
 # Install dependencies
 pnpm install
 
-# Build the library into dist/ with tsc
+# Build the library into a cleaned dist/ with tsc
 pnpm run build
 
 # Check formatting and lint rules with Biome

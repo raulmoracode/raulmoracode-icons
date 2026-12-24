@@ -59,7 +59,7 @@ src/types.ts                       shared IconProps contract
 | `src/index.test.ts` | Registry consistency test: exported names must equal icon files. |
 | `src/test-setup.ts` | Vitest setup importing `@testing-library/jest-dom/vitest`. |
 | `scripts/generate-registry.mjs` | Node script that generates the barrel, exports and README blocks. |
-| `dist/` | Build output from `tsc` (gitignored). |
+| `dist/` | Build output from `tsc` (cleaned before each build, gitignored). |
 | `.github/workflows/ci.yml` | GitHub Actions `test` job for pushes to `main` and pull requests. |
 | `.github/workflows/publish.yml` | Tag-triggered npm publish workflow with release gates. |
 | `.github/CODEOWNERS` | Default code owner for repository changes. |
@@ -127,10 +127,10 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
   declaration file, then adds `./package.json`. The script preserves the existing root
   entry and regenerates the rest from the icon files.
 - **Peer dependency:** `react` `^19.0.0`.
-- **Build:** `tsconfig.json` targets ES2022, uses `module: ESNext`,
-  `moduleResolution: bundler`, `jsx: react-jsx`, `strict: true`, `isolatedModules: true`,
-  emits declarations and declaration maps to `dist/`, and excludes test files and
-  `src/test-setup.ts`.
+- **Build:** `pnpm run build` cleans `dist/` first, then `tsconfig.json` targets ES2022,
+  uses `module: ESNext`, `moduleResolution: bundler`, `jsx: react-jsx`, `strict: true`,
+  `isolatedModules: true`, emits declarations and declaration maps to `dist/`, and
+  excludes test files and `src/test-setup.ts`.
 - **Ignored output:** `dist/` is gitignored and recreated by `pnpm run build` and by the
   publish job.
 
