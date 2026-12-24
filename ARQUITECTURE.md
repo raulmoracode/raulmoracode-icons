@@ -16,7 +16,8 @@ registry as native ESM.
   generated README blocks are derived from `src/icons` and verified in CI.
 - **No runtime dependencies:** `react` is declared as a peer dependency only.
 - **Automated quality gate and publishing:** CI checks generation drift, lint/format,
-  tests and the build; pushing a `v*` tag publishes with provenance.
+  tests and the build; a `v*` tag triggers the gated publish workflow
+  (`.github/workflows/publish.yml`) defined in [docs/RELEASING.md](docs/RELEASING.md).
 
 Non-goals: a hosted demo or icon search app (the earlier IconLab app was removed in
 PR #14), icon fonts, SVG sprites, and bindings for frameworks other than React.
@@ -39,8 +40,11 @@ src/types.ts                       shared IconProps contract
         +--> biome               --> lint and format check
 
 .github/workflows/ci.yml
-  test job    : generate:check -> check -> test -> build (push main, PRs, v* tags)
-  publish job : on v* tag push, after test, npm publish --provenance --access public
+  test job    : generate:check -> check -> test -> build (push main, PRs to main)
+.github/workflows/publish.yml
+  publish job : on v* tag, validate tag/version/CHANGELOG/main + green CI, verify build
+                and tarball, publish latest|next with provenance, verify gitHead and
+                clean install, create GitHub Release
 ```
 
 ## Directory layout
@@ -56,7 +60,9 @@ src/types.ts                       shared IconProps contract
 | `src/test-setup.ts` | Vitest setup importing `@testing-library/jest-dom/vitest`. |
 | `scripts/generate-registry.mjs` | Node script that generates the barrel, exports and README blocks. |
 | `dist/` | Build output from `tsc` (gitignored). |
-| `.github/workflows/ci.yml` | GitHub Actions `test` and `publish` jobs. |
+| `.github/workflows/ci.yml` | GitHub Actions `test` job for pushes to `main` and pull requests. |
+| `.github/workflows/publish.yml` | Tag-triggered npm publish workflow with release gates. |
+| `docs/RELEASING.md` | Authoritative release, publishing and rollback policy. |
 | `package.json` | Package metadata, scripts, dependencies and generated `exports`. |
 | `tsconfig.json` | TypeScript compiler configuration for the library build. |
 | `vitest.config.ts` | Test runner configuration (jsdom, React plugin, coverage). |
@@ -174,21 +180,43 @@ files in sync with `src/icons`.
 
 ## CI/CD and release flow
 
-`.github/workflows/ci.yml` defines two jobs on GitHub Actions (Ubuntu, Node 22, pnpm 9,
-pnpm cache):
+`.github/workflows/ci.yml` defines one job on GitHub Actions (Ubuntu, Node 22, pnpm 9,
+pnpm cache) with `contents: read` permissions:
 
-- **`test`** runs on `push` to `main`, `pull_request` to `main` and `push` of `v*` tags:
-  checkout, pnpm setup, Node setup, `pnpm install --frozen-lockfile`, then
-  `pnpm run generate:check`, `pnpm run check`, `pnpm run test` and `pnpm run build`.
-- **`publish`** needs `test` and runs only for `v*` tag pushes. It has `contents: read`
-  and `id-token: write` permissions, configures the npm registry for the `@raulmoracode`
-  scope, installs with the frozen lockfile, builds and runs
-  `npm publish --provenance --access public` with `NODE_AUTH_TOKEN` from the
-  `NPM_TOKEN` repository secret.
+- **`test`** runs on `push` to `main` and `pull_request` to `main`: checkout, pnpm
+  setup, Node setup, `pnpm install --frozen-lockfile`, then `pnpm run generate:check`,
+  `pnpm run check`, `pnpm run test` and `pnpm run build`.
 
-Releases are cut by bumping `package.json` through a pull request and then pushing a
-`vX.Y.Z` tag; the tag triggers the publish job. Package versioning follows Semantic
-Versioning and the history is recorded in `CHANGELOG.md`.
+`.github/workflows/publish.yml` is the only tag-triggered workflow and implements the
+policy in [docs/RELEASING.md](docs/RELEASING.md). It has `contents: write`,
+`checks: read` and `id-token: write` permissions and runs on pushes of `v*` tags. Before
+publishing it verifies:
+
+- the tag matches `vX.Y.Z` or `vX.Y.Z-rc.N` (`-rc.N` maps to the `next` dist-tag,
+  stable to `latest`);
+- the tag version equals `package.json` version and is not already published on npm;
+- `CHANGELOG.md` has a `## [<version>]` section;
+- the tagged commit is an ancestor of `main` and the `test` check is green on it;
+- frozen install, `generate:check`, `check`, `test` and `build` all pass;
+- `dist/index.js` and `dist/index.d.ts` exist and the compiled exports match the
+  subpath `exports` in `package.json`;
+- the tarball ships `dist/index.js`, `dist/index.d.ts`, `package.json`, `README.md` and
+  `LICENSE`, and its SHA-256 checksum is recorded.
+
+It then publishes with `npm publish --provenance --access public --tag <dist-tag>`
+using `NODE_AUTH_TOKEN` from the `NPM_TOKEN` repository secret, verifies that npm's
+`gitHead` equals `GITHUB_SHA`, installs the published version with React 19 in a clean
+temporary project to verify the exported icons, records release metadata in the job
+summary, and creates a GitHub Release from the `CHANGELOG.md` section.
+
+Releases are prepared through a `release/<issue>-X.Y.Z` pull request titled
+`chore(release): X.Y.Z` containing the `package.json` version bump, the `CHANGELOG.md`
+move from `[Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and version references in docs.
+After merge with green CI, an annotated `vX.Y.Z` tag is created on `main` and pushed
+with explicit authorization; the tag triggers `publish.yml`. Release candidates use an
+`X.Y.Z-rc.N` tag on `next` before the stable tag on `latest`. Rollback uses npm
+dist-tags and `npm deprecate` followed by a fix-forward release; versions and tags are
+never reused or unpublished.
 
 ## Design decisions and trade-offs
 
@@ -217,5 +245,8 @@ raulmoracode plugin set and the remote skills catalog at
   needs a script and README marker update.
 - There is no icon demo or visual test application in the repository.
 - The library targets React 19 only and has no framework-agnostic or sprite/font output.
-- Publishing depends on the `NPM_TOKEN` secret and on a maintainer pushing a `v*` tag;
-  the `publish` job does not run on pull requests.
+- Publishing depends on the `NPM_TOKEN` secret and on a maintainer pushing a `v*` tag
+  for a commit already on `main` with the `test` check green; the `publish` job does not
+  run on pull requests.
+- The `publish.yml` workflow has not been executed end-to-end until the first tagged
+  release under the new policy.
