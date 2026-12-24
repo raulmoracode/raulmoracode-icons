@@ -37,7 +37,7 @@ pnpm install
 | `pnpm run format` | Formats files with Biome (`biome format --write .`). |
 | `pnpm test` | Runs the Vitest suite once. |
 | `pnpm run test:watch` | Runs Vitest in watch mode. |
-| `pnpm run prepublishOnly` | Runs the build before publishing (used by the release job). |
+| `pnpm run prepublishOnly` | Runs the build before publishing; npm triggers it automatically during `npm publish`. |
 
 Before opening a pull request, run the same checks as CI:
 
