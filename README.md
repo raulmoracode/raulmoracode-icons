@@ -164,7 +164,7 @@ Because `currentColor` is the default, icons inherit the surrounding text color 
 
 ## Development
 
-Prerequisites: Node.js 22 (the version used in CI) and pnpm 9 (the version used in CI).
+Prerequisites: Node.js 24 and pnpm 12 (pinned in `.nvmrc` and `packageManager`).
 The repository tracks `pnpm-lock.yaml` and `pnpm-workspace.yaml`.
 
 ```bash

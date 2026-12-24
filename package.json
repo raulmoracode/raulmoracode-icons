@@ -1,7 +1,7 @@
 {
   "name": "@raulmoracode/icons",
   "version": "1.0.2",
-  "description": "Icon library for RaulMoraCode projects",
+  "description": "React 19 SVG icon library for RaulMoraCode projects",
   "license": "MIT",
   "author": "RaulMoraCode",
   "homepage": "https://github.com/raulmoracode/raulmoracode-icons",
@@ -12,6 +12,10 @@
   "keywords": [
     "icons",
     "react",
+    "react-components",
+    "svg",
+    "typescript",
+    "icon-library",
     "raulmoracode"
   ],
   "type": "module",
@@ -116,5 +120,12 @@
     "typescript": "7.0.2",
     "vite": "^8.3.0",
     "vitest": "5.0.1"
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/raulmoracode/raulmoracode-icons/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

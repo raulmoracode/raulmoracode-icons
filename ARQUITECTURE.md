@@ -182,8 +182,8 @@ files in sync with `src/icons`.
 
 ## CI/CD and release flow
 
-`.github/workflows/ci.yml` defines one job on GitHub Actions (Ubuntu, Node 22, pnpm 9,
-pnpm cache) with `contents: read` permissions:
+`.github/workflows/ci.yml` defines one job on GitHub Actions (Ubuntu, Node 24 from
+`.nvmrc`, pnpm 12 from `packageManager`, pnpm cache) with `contents: read` permissions:
 
 - **`test`** runs on `push` to `main` and `pull_request` to `main`: checkout, pnpm
   setup, Node setup, `pnpm install --frozen-lockfile`, then `pnpm run generate:check`,
