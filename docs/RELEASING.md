@@ -2,7 +2,7 @@
 
 This document is the authoritative policy for versions, releases, publishing and
 rollback of the package. The publish workflow and `CHANGELOG.md` enforce it. It follows
-the same release model as `@raulmoracode/create`.
+the same release model as [`@raulmoracode/create`](https://github.com/raulmoracode/raulmoracode-create).
 
 ## 1. SemVer is the contract
 
@@ -43,12 +43,12 @@ version.
 
 ## 4. Branch, PR and commit convention
 
-- Branch: `release/<issue>-X.Y.Z` (or `release/X.Y.Z` when no issue is involved).
+- Branch: `release/<issue>-X.Y.Z`.
 - One release pull request titled `chore(release): X.Y.Z` containing:
   - the version bump in `package.json`,
   - `CHANGELOG.md`: move `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, leave `Unreleased`
     empty, update the comparison links,
-  - version references in docs (`README.md`, `AGENTS.md`, `ARQUITECTURE.md`,
+  - version references in docs (`README.md`, `AGENTS.md`, `ARCHITECTURE.md`,
     `CONTRIBUTING.md`, `SECURITY.md`, this document).
 - After the PR is merged to `main` with CI green: create the annotated tag `vX.Y.Z` on
   that commit and push it. Pushing the tag and publishing require explicit
@@ -140,7 +140,8 @@ For a bad pre-release, move `next` to the previous RC or to the stable release w
 ## 9. Current policy state
 
 - `2.0.0` is the first release of the new release line under this policy: it closes the
-  legacy 1.x line and re-baselines the package at `2.0.0` (see `CHANGELOG.md`).
+  legacy 1.x line and re-baselines the package at `2.0.0` (see `CHANGELOG.md` and
+  [ADR 0002](adr/0002-versioning-rebaseline-2.0.0.md)).
 - `1.0.2` is frozen as the last stable 1.x release for rollback; no new features are
   planned on 1.x.
 - The legacy history is recorded and not rewritten: the `v1.1.0` git tag was never
