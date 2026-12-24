@@ -10,7 +10,7 @@ written in TypeScript, built as ESM with type declarations, and published to npm
 - **Zero runtime dependencies:** `react` is a peer dependency only.
 - **Generated catalog:** the barrel file, `package.json` subpath exports and the icon
   blocks in this README are generated from `src/icons` and checked in CI.
-- **Consistent defaults:** square `viewBox` sized to each artwork, `currentColor`,
+- **Consistent defaults:** `viewBox` sized to each artwork, `currentColor`,
   decorative by default.
 
 ## Requirements
@@ -136,6 +136,13 @@ interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 }
 ```
 
+The `IconProps` type is exported from the package root for typing wrappers and custom
+icon components:
+
+```ts
+import type { IconProps } from "@raulmoracode/icons";
+```
+
 | Prop | Type | Default | Behavior |
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Sets both `width` and `height` on the `<svg>`. |
@@ -144,8 +151,8 @@ interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 | `style` | `React.CSSProperties` | - | Inline style applied to the `<svg>`. |
 | other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
 
-Every icon renders with a square `viewBox` sized to its artwork (usually
-`0 0 24 24`) and `aria-hidden="true"`.
+Every icon renders with a `viewBox` sized to its artwork (`0 0 24 24` for most icons,
+`0 0 16 16` for `Github` and `0 0 448 512` for `Linux`) and `aria-hidden="true"`.
 
 ## Accessibility
 
@@ -164,7 +171,7 @@ Because `currentColor` is the default, icons inherit the surrounding text color 
 
 ## Development
 
-Prerequisites: Node.js 22 (the version used in CI) and pnpm 9 (the version used in CI).
+Prerequisites: Node.js 24 and pnpm 12 (pinned in `.nvmrc` and `packageManager`).
 The repository tracks `pnpm-lock.yaml` and `pnpm-workspace.yaml`.
 
 ```bash
@@ -177,11 +184,17 @@ pnpm run build
 # Check formatting and lint rules with Biome
 pnpm run check
 
+# Typecheck source and test files
+pnpm run typecheck
+
 # Format files with Biome
 pnpm run format
 
 # Run the Vitest suite once
 pnpm test
+
+# Run tests with V8 coverage thresholds
+pnpm run test:coverage
 
 # Run the Vitest suite in watch mode
 pnpm run test:watch
@@ -199,9 +212,9 @@ pnpm run generate:check
    the file name exactly, for example `export function Mail(`.
 2. Add `src/icons/<group>/<Name>.test.tsx` next to it, following an existing icon test
    (render, custom `size`, `color`, `className`, `style`, `viewBox` and `aria-hidden`).
-3. Add a single-line `/** Description */` JSDoc comment above the component if the name
-   is not self explanatory; it becomes the icon description in the README and must be
-   the first JSDoc block in the file.
+3. Add a single-line `/** Description */` JSDoc comment at the top of the file (before
+   the imports) if the name is not self explanatory; it becomes the icon description in the
+   README and must be the first JSDoc block in the file.
 4. Run `pnpm run generate` and commit the regenerated files.
 
 Never edit `src/index.ts`, the `exports` map in `package.json` or the generated README
@@ -218,14 +231,17 @@ list in that script must be extended too.
 
 - **Tests:** Vitest with `jsdom` and Testing Library (`@testing-library/jest-dom`). Every
   icon has its own test file, and `src/index.test.ts` verifies that every icon file is
-  exported from the barrel exactly once as a component.
+  exported from the barrel exactly once as a component, has a sibling test file and has
+  a matching package subpath export. `pnpm run test:coverage` enforces V8 coverage
+  thresholds; `pnpm run typecheck` checks source and test files with TypeScript.
 - **Lint and formatting:** Biome 2.5 with 2-space indentation, single quotes, semicolons
   and `es5` trailing commas.
 - **Build:** `tsc` emits ESM JavaScript, `.d.ts` declarations and declaration maps into
   `dist/`.
 
 The CI workflow in `.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile`,
-`pnpm run generate:check`, `pnpm run check`, `pnpm run test` and `pnpm run build` for
+`pnpm run generate:check`, `pnpm run check`, `pnpm run typecheck`,
+`pnpm run test:coverage` and `pnpm run build` for
 pushes to `main` and pull requests to `main`. Releases are handled by the separate
 tag-triggered `.github/workflows/publish.yml` workflow.
 
@@ -250,6 +266,8 @@ and a clean install, and creates a GitHub Release from the changelog section. Se
 - [CONTRIBUTING.md](CONTRIBUTING.md) - setup, conventions and pull request workflow.
 - [ARQUITECTURE.md](ARQUITECTURE.md) - how the package, generator, build and CI fit together.
 - [docs/RELEASING.md](docs/RELEASING.md) - release policy, publishing gates and rollback.
+- [docs/MIGRATION.md](docs/MIGRATION.md) - upgrading from 1.x to 2.0.0 (including `Chain` -> `Link`).
+- [docs/adr/README.md](docs/adr/README.md) - architecture decision records.
 - [CHANGELOG.md](CHANGELOG.md) - version history.
 - [SECURITY.md](SECURITY.md) - how to report vulnerabilities privately.
 - [AGENTS.md](AGENTS.md) - repository instructions for AI coding agents.
