@@ -11,6 +11,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+Nothing pending yet.
+
+## [2.0.0] - 2026-12-24
+
 ### Added
 
 - OpenCode project configuration in `.opencode/opencode.json` with the raulmoracode
@@ -18,11 +22,27 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `Repo` icon (#45).
 - `Link` icon, replacing `Chain` (#55).
 - Export the `IconProps` type from the package root (#83).
+- Release policy in `docs/RELEASING.md` with SemVer rules, `latest`/`next` channels,
+  immutable release identity and rollback guidance (#39).
+- Gated tag-triggered `.github/workflows/publish.yml` that validates tag, package
+  version, unpublished version, CHANGELOG section, main ancestry and green CI, verifies
+  build and tarball contents, publishes with provenance to `latest`/`next`, checks npm
+  `gitHead` and a clean install, and creates a GitHub Release (#39).
+- Full project documentation set (`README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`,
+  `AGENTS.md`, `SECURITY.md`), standard repository files, `docs/MIGRATION.md` and
+  Architecture Decision Records in `docs/adr/` (#32, #33, #34, #35, #36, #37, #67, #77,
+  #93).
 
 ### Changed
 
 - `Website`, `Star`, `Github` and `Mail` icons updated with new filled SVG artwork
   (#47, #49, #51, #53).
+- Versioning re-baselined at `2.0.0` under the release policy; `1.0.2` is the frozen
+  last stable 1.x release for rollback.
+- CI no longer publishes directly from `ci.yml`; tags are handled only by
+  `publish.yml` (#39).
+- CI enforces generated-registry, lint, typecheck, coverage, build and dependency-audit
+  gates, and the publish workflow runs the same dependency audit (#63, #71, #73, #95).
 
 ### Removed
 
@@ -39,13 +59,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Registry generator handles multi-line JSDoc, extra whitespace, duplicate/missing
   README markers and duplicate components with clear errors (#69).
 - `pnpm run build` cleans `dist/` before compiling so stale outputs cannot survive
-  (#81); `IconProps` is exported from the package root (#83).
+  (#81).
 
 ### Security
 
 - Updated dev dependencies to patched releases (`vite`, `vitest`,
-  `@vitest/coverage-v8`, `jsdom`, transitive `source-map-js`) and added
-  `pnpm audit --audit-level=high` to CI plus Dependabot configuration (#63).
+  `@vitest/coverage-v8`, `jsdom`, transitive `source-map-js`), added
+  `pnpm audit --audit-level=high` to CI and publish, and added Dependabot configuration
+  (#63, #95).
 
 ## [1.0.2] - 2026-10-02
 
@@ -106,7 +127,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Biome linting and formatting configuration.
 - GitHub Actions CI workflow that runs checks and publishes tagged releases.
 
-[Unreleased]: https://github.com/raulmoracode/raulmoracode-icons/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/raulmoracode/raulmoracode-icons/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/raulmoracode/raulmoracode-icons/compare/v1.0.2...v2.0.0
 [1.0.2]: https://github.com/raulmoracode/raulmoracode-icons/releases/tag/v1.0.2
 [1.0.1]: https://github.com/raulmoracode/raulmoracode-icons/releases/tag/v1.0.1
 [1.1.0]: https://github.com/raulmoracode/raulmoracode-icons/releases/tag/v1.1.0
