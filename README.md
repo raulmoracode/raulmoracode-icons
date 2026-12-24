@@ -108,14 +108,14 @@ Both styles inherit `currentColor` by default.
 ### Common
 
 <!-- icons-common:start -->
-- `Copy`
+- `Copy` - Overlapping pages
 - `CopyCheck` - Copy with check
-- `Globe`
+- `Globe` - Globe with meridians
 - `Link` - Chain link
 - `Mail` - Envelope
 - `Repo` - Repository book
 - `Share` - Upload arrow with tray
-- `Star`
+- `Star` - Five-pointed star
 - `Website` - Browser window
 - `X` - Cross
 <!-- icons-common:end -->

@@ -1,3 +1,4 @@
+/** Globe with meridians */
 import type { IconProps } from '../../types.js';
 
 export function Globe({
