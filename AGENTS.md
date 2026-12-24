@@ -25,7 +25,7 @@ for agent behavior and update the docs together.
 | Command | Purpose |
 | --- | --- |
 | `pnpm install` | Install dependencies from the lockfile. |
-| `pnpm run build` | Compile `src/` into gitignored `dist/` with `tsc`. |
+| `pnpm run build` | Clean `dist/` and compile `src/` with `tsc`. |
 | `pnpm run generate` | Regenerate `src/index.ts`, `package.json` `exports` and README blocks. |
 | `pnpm run generate:check` | Fail if generated files are stale (no writes). |
 | `pnpm run check` | Run Biome lint and format checks. |

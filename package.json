@@ -92,14 +92,15 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "pnpm run clean && tsc",
     "generate": "node scripts/generate-registry.mjs",
     "generate:check": "node scripts/generate-registry.mjs --check",
     "prepublishOnly": "pnpm run build",
     "check": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "clean": "node scripts/clean.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0"

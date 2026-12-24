@@ -30,7 +30,7 @@ pnpm install
 
 | Command | What it does |
 | --- | --- |
-| `pnpm run build` | Compiles `src/` into `dist/` with `tsc` (ESM JavaScript, `.d.ts`, declaration maps). |
+| `pnpm run build` | Cleans `dist/` and compiles `src/` with `tsc` (ESM JavaScript, `.d.ts`, declaration maps). |
 | `pnpm run generate` | Regenerates `src/index.ts`, `package.json` `exports` and the generated blocks in `README.md`. |
 | `pnpm run generate:check` | Verifies generated files are up to date without writing; fails on drift. Runs in CI. |
 | `pnpm run check` | Runs Biome lint and format checks. |
