@@ -13,8 +13,8 @@ conventions, how to add or update an icon, and the Git workflow used in this rep
 
 ## Requirements
 
-- Node.js 22 (the version used in CI).
-- pnpm 9 (the version used in CI). The repository tracks `pnpm-workspace.yaml` and
+- Node.js 24 (pinned in `.nvmrc`; the version used in CI).
+- pnpm 12 (`packageManager` in `package.json`; the version used in CI). The repository tracks `pnpm-workspace.yaml` and
   `pnpm-lock.yaml`; use pnpm rather than npm or yarn so the lockfile stays in sync.
 - Git and a GitHub account.
 
