@@ -61,7 +61,9 @@ pnpm run build
 - `package.json` - scripts, dependencies and the **generated** `exports` map.
 - `README.md` - user docs containing **generated** usage and icon blocks.
 - `dist/` - build output (gitignored).
-- `.github/workflows/ci.yml` - CI and publish workflow.
+- `.github/workflows/ci.yml` - CI checks on pushes to `main` and pull requests.
+- `.github/workflows/publish.yml` - tag-triggered npm publish workflow with release gates.
+- `docs/RELEASING.md` - release policy, publish gates, checklist and rollback.
 
 See [ARQUITECTURE.md](ARQUITECTURE.md) for the full architecture.
 
@@ -165,6 +167,11 @@ and stay focused on one change. Common prefixes: `feat/` (new icon or feature), 
 (bug fix), `docs/` (documentation), `chore/` (maintenance), `refactor/`, `test/`, `ci/`,
 `build/`, `perf/`, `style/`. Example: `feat/42-add-mail-icon`.
 
+Release branches are the exception: `release/<issue-number>-X.Y.Z` keeps the version dots
+(for example `release/120-2.0.0`) and carries one release PR titled
+`chore(release): X.Y.Z`. Release candidates are cut from that same release PR by tagging
+`vX.Y.Z-rc.N`; no separate changelog or version commit is made for the RC.
+
 Commits use Conventional Commits with the same prefix:
 
 ```text
@@ -221,15 +228,30 @@ of the glyph. Use the issue type prefix in the title (`feat:`, `fix:`, `docs:`,
 
 ## Releases (maintainers)
 
-1. Update `package.json` version through a pull request following Semantic Versioning.
-2. Add the matching entry to `CHANGELOG.md`.
-3. After the version PR is merged, tag the merge commit on `main` as `vX.Y.Z` and push
-   the tag.
-4. The tag push runs the CI `test` job and then the `publish` job, which rebuilds the
-   package and runs `npm publish --provenance --access public` to the public npm registry
-   using the `NPM_TOKEN` secret.
+Releases follow [docs/RELEASING.md](docs/RELEASING.md). In short:
 
-Do not publish manually outside the tag-triggered workflow.
+1. Document notable changes under `## [Unreleased]` in `CHANGELOG.md` as they merge.
+2. Prepare a release PR on `release/<issue>-X.Y.Z` titled `chore(release): X.Y.Z`:
+   - bump `package.json` version following Semantic Versioning (the version is derived
+     from the public contract: breaking -> MAJOR, backward-compatible capability ->
+     MINOR, behavior fix -> PATCH);
+   - move `[Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, leave `Unreleased` empty and
+     update the comparison links;
+   - update version references in the docs (`README.md`, `AGENTS.md`,
+     `ARQUITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/RELEASING.md`).
+3. Merge the release PR with green CI. Pushing tags requires explicit authorization:
+   create the annotated tag `vX.Y.Z` on the release commit on `main` and push it.
+4. `.github/workflows/publish.yml` then validates the tag, version, CHANGELOG section,
+   main ancestry and green `test` check, runs `generate:check`, `check`, `test` and
+   `build`, verifies the build and tarball contents, publishes to npm with provenance
+   (`latest` for stable, `next` for `X.Y.Z-rc.N`), checks npm `gitHead` and a clean
+   install, and creates a GitHub Release from the changelog section.
+
+Major releases are published first as a release candidate (`vX.Y.Z-rc.N` tag, `next`
+dist-tag), installed and validated from npm, and only then published as stable on
+`latest`. Never reuse a version, move a tag or unpublish; for rollback move the dist-tag
+back to the previous good version, deprecate the bad version with an actionable message
+and fix forward. Do not publish manually outside the tag-triggered workflow.
 
 ## Security
 
