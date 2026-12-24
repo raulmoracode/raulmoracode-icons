@@ -26,7 +26,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Removed
 
 - **Breaking:** the `Chain` icon, its `Chain` export and the `@raulmoracode/icons/Chain`
-  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#55).
+  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#55);
+  see [docs/MIGRATION.md](docs/MIGRATION.md) for the upgrade guide.
 
 ## [1.0.2] - 2026-10-02
 

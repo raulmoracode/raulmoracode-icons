@@ -140,7 +140,8 @@ For a bad pre-release, move `next` to the previous RC or to the stable release w
 ## 9. Current policy state
 
 - `2.0.0` is the first release of the new release line under this policy: it closes the
-  legacy 1.x line and re-baselines the package at `2.0.0` (see `CHANGELOG.md`).
+  legacy 1.x line and re-baselines the package at `2.0.0` (see `CHANGELOG.md` and
+  [ADR 0002](adr/0002-versioning-rebaseline-2.0.0.md)).
 - `1.0.2` is frozen as the last stable 1.x release for rollback; no new features are
   planned on 1.x.
 - The legacy history is recorded and not rewritten: the `v1.1.0` git tag was never
