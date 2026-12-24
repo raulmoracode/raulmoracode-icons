@@ -37,7 +37,7 @@ describe('Github', () => {
   it('has correct viewBox', () => {
     const { container } = render(<Github />);
     const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('viewBox', '0 0 496 512');
+    expect(svg).toHaveAttribute('viewBox', '0 0 16 16');
   });
 
   it('has aria-hidden', () => {
