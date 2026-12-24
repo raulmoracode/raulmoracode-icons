@@ -14,7 +14,7 @@ for agent behavior and update the docs together.
   `so` (`Linux`, `Windows`) and `common` (`Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`,
   `Repo`, `Share`, `Star`, `Website`, `X`).
 - **Dependencies:** `react` is a peer dependency (`^19.0.0`); there are no runtime
-  dependencies. Dev tooling: TypeScript 7, Vitest 5, Biome 2.5, Vite 8, Testing Library.
+  dependencies. Dev tooling: TypeScript 7, Vitest 5, Biome 2.6.11, Vite 8, Testing Library.
 - **Package manager:** pnpm 12 (`packageManager` in `package.json`). `pnpm-workspace.yaml`
   and `pnpm-lock.yaml` are tracked; CI uses Node.js 24 from `.nvmrc` and pnpm 12.
 - **Generated files:** `src/index.ts`, the `exports` map in `package.json` and the
@@ -117,7 +117,8 @@ and adding `<!-- icons-<group>:start -->` / `<!-- icons-<group>:end -->` markers
 ## Code style
 
 - Formatting is enforced by Biome (`biome.json`): 2-space indentation, single quotes,
-  semicolons, `es5` trailing commas. Run `pnpm run check` / `pnpm run format`.
+  semicolons, `es5` trailing commas. Markdown files are excluded from Biome formatting
+  through the `*.md` override in `biome.json`. Run `pnpm run check` / `pnpm run format`.
 - TypeScript is strict (`tsconfig.json`), with `isolatedModules`. Source is ESM;
   generated imports use explicit `.js` extensions.
 - Use named exports; keep one component per icon file.

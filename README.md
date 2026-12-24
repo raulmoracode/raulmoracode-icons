@@ -234,8 +234,9 @@ list in that script must be extended too.
   exported from the barrel exactly once as a component, has a sibling test file and has
   a matching package subpath export. `pnpm run test:coverage` enforces V8 coverage
   thresholds; `pnpm run typecheck` checks source and test files with TypeScript.
-- **Lint and formatting:** Biome 2.5 with 2-space indentation, single quotes, semicolons
-  and `es5` trailing commas.
+- **Lint and formatting:** Biome 2.6.11 with 2-space indentation, single quotes,
+  semicolons and `es5` trailing commas. Markdown files are excluded from Biome formatting
+  via the `*.md` override in `biome.json`.
 - **Build:** `tsc` emits ESM JavaScript, `.d.ts` declarations and declaration maps into
   `dist/`.
 
