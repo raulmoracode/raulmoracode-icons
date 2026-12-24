@@ -20,8 +20,8 @@ export function X({
       strokeLinejoin="round"
       className={className || 'size-4'}
       style={style}
-      {...props}
       aria-hidden="true"
+      {...props}
     >
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
