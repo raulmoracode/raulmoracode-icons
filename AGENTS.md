@@ -2,7 +2,7 @@
 
 Repository-specific instructions for AI coding agents working on `@raulmoracode/icons`.
 It complements [CONTRIBUTING.md](CONTRIBUTING.md) and
-[ARQUITECTURE.md](ARQUITECTURE.md); when they disagree with this file, follow this file
+[ARCHITECTURE.md](ARCHITECTURE.md); when they disagree with this file, follow this file
 for agent behavior and update the docs together.
 
 ## Project snapshot
@@ -25,7 +25,7 @@ for agent behavior and update the docs together.
 | Command | Purpose |
 | --- | --- |
 | `pnpm install` | Install dependencies from the lockfile. |
-| `pnpm run build` | Compile `src/` into gitignored `dist/` with `tsc`. |
+| `pnpm run build` | Clean `dist/` and compile `src/` with `tsc`. |
 | `pnpm run generate` | Regenerate `src/index.ts`, `package.json` `exports` and README blocks. |
 | `pnpm run generate:check` | Fail if generated files are stale (no writes). |
 | `pnpm run check` | Run Biome lint and format checks. |
@@ -61,8 +61,8 @@ passed without observing it; state explicitly what was not run.
 - `.github/workflows/publish.yml` - gated npm publish workflow triggered by `v*` tags.
 - `docs/RELEASING.md` - authoritative release, publishing and rollback policy.
 - `.opencode/opencode.json` - project OpenCode plugins and skills catalog (dev tooling).
-- `README.md`, `ARQUITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md` -
-  project docs.
+- `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
+  `SECURITY.md` - project docs.
 
 ## Hard rules
 
@@ -154,7 +154,7 @@ the user explicitly asks for that specific action.
 ## Documentation discipline
 
 When a change alters behavior, scripts, tooling, release steps or conventions, update the
-affected docs in the same change: `README.md`, `ARQUITECTURE.md`, `CONTRIBUTING.md`,
+affected docs in the same change: `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`,
 `docs/RELEASING.md`, `CHANGELOG.md` (for user-visible changes, under `[Unreleased]`) or
 this file. Do not leave docs contradicting the code.
 

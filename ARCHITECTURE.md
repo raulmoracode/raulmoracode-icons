@@ -59,9 +59,14 @@ src/types.ts                       shared IconProps contract
 | `src/index.test.ts` | Registry consistency test: exported names must equal icon files. |
 | `src/test-setup.ts` | Vitest setup importing `@testing-library/jest-dom/vitest`. |
 | `scripts/generate-registry.mjs` | Node script that generates the barrel, exports and README blocks. |
-| `dist/` | Build output from `tsc` (gitignored). |
+| `dist/` | Build output from `tsc` (cleaned before each build, gitignored). |
 | `.github/workflows/ci.yml` | GitHub Actions `test` job for pushes to `main` and pull requests. |
 | `.github/workflows/publish.yml` | Tag-triggered npm publish workflow with release gates. |
+| `.github/CODEOWNERS` | Default code owner for repository changes. |
+| `.github/ISSUE_TEMPLATE/` | Bug report / feature request forms and private-security contact link. |
+| `.github/pull_request_template.md` | Pull request structure aligned with the project conventions. |
+| `.editorconfig` | Shared editor settings (UTF-8, LF, 2 spaces, final newline). |
+| `CODE_OF_CONDUCT.md` | Community standards and reporting guidance. |
 | `docs/RELEASING.md` | Authoritative release, publishing and rollback policy. |
 | `docs/MIGRATION.md` | Upgrade guide for breaking changes (`Chain` -> `Link`). |
 | `docs/adr/` | Architecture Decision Records; see [docs/adr/README.md](docs/adr/README.md). |
@@ -72,7 +77,7 @@ src/types.ts                       shared IconProps contract
 | `pnpm-workspace.yaml` / `pnpm-lock.yaml` | Single-package pnpm workspace and lockfile. |
 | `.opencode/opencode.json` | Project-level OpenCode plugins and skills catalog. |
 | `README.md` | User documentation with generated usage and icon blocks. |
-| `ARQUITECTURE.md` | This document. |
+| `ARCHITECTURE.md` | This document. |
 | `CONTRIBUTING.md` | Contributor setup, conventions and workflow. |
 | `AGENTS.md` | Repository instructions for AI coding agents. |
 | `CHANGELOG.md` | Release history. |
@@ -122,10 +127,10 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
   declaration file, then adds `./package.json`. The script preserves the existing root
   entry and regenerates the rest from the icon files.
 - **Peer dependency:** `react` `^19.0.0`.
-- **Build:** `tsconfig.json` targets ES2022, uses `module: ESNext`,
-  `moduleResolution: bundler`, `jsx: react-jsx`, `strict: true`, `isolatedModules: true`,
-  emits declarations and declaration maps to `dist/`, and excludes test files and
-  `src/test-setup.ts`.
+- **Build:** `pnpm run build` cleans `dist/` first, then `tsconfig.json` targets ES2022,
+  uses `module: ESNext`, `moduleResolution: bundler`, `jsx: react-jsx`, `strict: true`,
+  `isolatedModules: true`, emits declarations and declaration maps to `dist/`, and
+  excludes test files and `src/test-setup.ts`.
 - **Ignored output:** `dist/` is gitignored and recreated by `pnpm run build` and by the
   publish job.
 

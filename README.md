@@ -108,14 +108,14 @@ Both styles inherit `currentColor` by default.
 ### Common
 
 <!-- icons-common:start -->
-- `Copy`
+- `Copy` - Overlapping pages
 - `CopyCheck` - Copy with check
-- `Globe`
+- `Globe` - Globe with meridians
 - `Link` - Chain link
 - `Mail` - Envelope
 - `Repo` - Repository book
 - `Share` - Upload arrow with tray
-- `Star`
+- `Star` - Five-pointed star
 - `Website` - Browser window
 - `X` - Cross
 <!-- icons-common:end -->
@@ -178,7 +178,7 @@ The repository tracks `pnpm-lock.yaml` and `pnpm-workspace.yaml`.
 # Install dependencies
 pnpm install
 
-# Build the library into dist/ with tsc
+# Build the library into a cleaned dist/ with tsc
 pnpm run build
 
 # Check formatting and lint rules with Biome
@@ -264,11 +264,12 @@ and a clean install, and creates a GitHub Release from the changelog section. Se
 ## Project documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) - setup, conventions and pull request workflow.
-- [ARQUITECTURE.md](ARQUITECTURE.md) - how the package, generator, build and CI fit together.
+- [ARCHITECTURE.md](ARCHITECTURE.md) - how the package, generator, build and CI fit together.
 - [docs/RELEASING.md](docs/RELEASING.md) - release policy, publishing gates and rollback.
 - [docs/MIGRATION.md](docs/MIGRATION.md) - upgrading from 1.x to 2.0.0 (including `Chain` -> `Link`).
 - [docs/adr/README.md](docs/adr/README.md) - architecture decision records.
 - [CHANGELOG.md](CHANGELOG.md) - version history.
 - [SECURITY.md](SECURITY.md) - how to report vulnerabilities privately.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) - community expectations and reporting.
 - [AGENTS.md](AGENTS.md) - repository instructions for AI coding agents.
 - [LICENSE](LICENSE) - MIT license, Copyright (c) 2026 RaulMoraCode.

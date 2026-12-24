@@ -48,7 +48,7 @@ version.
   - the version bump in `package.json`,
   - `CHANGELOG.md`: move `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, leave `Unreleased`
     empty, update the comparison links,
-  - version references in docs (`README.md`, `AGENTS.md`, `ARQUITECTURE.md`,
+  - version references in docs (`README.md`, `AGENTS.md`, `ARCHITECTURE.md`,
     `CONTRIBUTING.md`, `SECURITY.md`, this document).
 - After the PR is merged to `main` with CI green: create the annotated tag `vX.Y.Z` on
   that commit and push it. Pushing the tag and publishing require explicit
