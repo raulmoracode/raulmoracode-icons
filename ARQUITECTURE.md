@@ -108,8 +108,9 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
 
 ## Public API and packaging
 
-- **Entry point:** `src/index.ts` exports every icon as a named export. `tsc` compiles
-  `src/` into `dist/`, producing `dist/index.js`, `dist/index.d.ts` and declaration maps.
+- **Entry point:** `src/index.ts` exports every icon as a named export and re-exports
+  the `IconProps` type from `./types.js`. `tsc` compiles `src/` into `dist/`, producing
+  `dist/index.js`, `dist/index.d.ts` and declaration maps.
 - **`package.json`:** `"type": "module"`, `main`/`module` point to `./dist/index.js`,
   `types` to `./dist/index.d.ts`, `sideEffects` is `false`, and `files` publishes only
   `dist`, `LICENSE` and `README.md`, plus `package.json` by default.
