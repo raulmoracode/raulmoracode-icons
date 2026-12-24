@@ -1,5 +1,5 @@
 /** Linux logo */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Linux({
   size = 24,

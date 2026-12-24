@@ -1,5 +1,5 @@
 /** Browser window */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Website({
   size = 24,

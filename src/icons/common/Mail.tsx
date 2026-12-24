@@ -1,5 +1,5 @@
 /** Envelope */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Mail({
   size = 24,

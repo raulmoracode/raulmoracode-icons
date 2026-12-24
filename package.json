@@ -92,7 +92,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/check-declarations.mjs",
     "generate": "node scripts/generate-registry.mjs",
     "generate:check": "node scripts/generate-registry.mjs --check",
     "prepublishOnly": "pnpm run build",

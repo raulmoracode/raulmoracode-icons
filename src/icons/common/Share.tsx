@@ -1,5 +1,5 @@
 /** Upload arrow with tray */
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Share({
   size = 24,
