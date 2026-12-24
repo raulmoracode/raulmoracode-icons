@@ -39,7 +39,7 @@ yarn add @raulmoracode/icons
 ```tsx
 import { Apple, Github } from "@raulmoracode/icons";
 import { Linux, Windows } from "@raulmoracode/icons";
-import { Copy, CopyCheck, Globe, Link, Mail, Share, Star, Website, X } from "@raulmoracode/icons";
+import { Copy, CopyCheck, Globe, Link, Mail, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
 
 function App() {
   return (
@@ -53,6 +53,7 @@ function App() {
       <Globe size={24} />
       <Link size={24} />
       <Mail size={24} />
+      <Repo size={24} />
       <Share size={24} />
       <Star size={24} />
       <Website size={24} />
@@ -110,6 +111,7 @@ filled paths. Both styles inherit `currentColor` by default.
 - `Globe`
 - `Link` - Chain link
 - `Mail` - Envelope
+- `Repo` - Repository book
 - `Share` - Upload arrow with tray
 - `Star`
 - `Website` - Browser window

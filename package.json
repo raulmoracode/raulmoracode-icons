@@ -60,6 +60,10 @@
       "types": "./dist/icons/common/Mail.d.ts",
       "import": "./dist/icons/common/Mail.js"
     },
+    "./Repo": {
+      "types": "./dist/icons/common/Repo.d.ts",
+      "import": "./dist/icons/common/Repo.js"
+    },
     "./Share": {
       "types": "./dist/icons/common/Share.d.ts",
       "import": "./dist/icons/common/Share.js"
