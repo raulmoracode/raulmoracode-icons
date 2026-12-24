@@ -10,7 +10,8 @@ written in TypeScript, built as ESM with type declarations, and published to npm
 - **Zero runtime dependencies:** `react` is a peer dependency only.
 - **Generated catalog:** the barrel file, `package.json` subpath exports and the icon
   blocks in this README are generated from `src/icons` and checked in CI.
-- **Consistent defaults:** 24x24 viewBox, `currentColor`, decorative by default.
+- **Consistent defaults:** square `viewBox` sized to each artwork, `currentColor`,
+  decorative by default.
 
 ## Requirements
 
@@ -39,7 +40,7 @@ yarn add @raulmoracode/icons
 ```tsx
 import { Apple, Github } from "@raulmoracode/icons";
 import { Linux, Windows } from "@raulmoracode/icons";
-import { Chain, Copy, CopyCheck, Globe, Mail, Share, Star, Website, X } from "@raulmoracode/icons";
+import { Copy, CopyCheck, Globe, Link, Mail, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
 
 function App() {
   return (
@@ -48,11 +49,12 @@ function App() {
       <Github size={24} />
       <Linux size={24} />
       <Windows size={24} />
-      <Chain size={24} />
       <Copy size={24} />
       <CopyCheck size={24} />
       <Globe size={24} />
+      <Link size={24} />
       <Mail size={24} />
+      <Repo size={24} />
       <Share size={24} />
       <Star size={24} />
       <Website size={24} />
@@ -85,8 +87,9 @@ Icons are grouped by purpose:
 - **SO:** operating-system logos.
 - **Common:** general UI glyphs.
 
-Most icons use stroke-based paths, while the Enterprise and SO logos and `Website` use
-filled paths. Both styles inherit `currentColor` by default.
+The Enterprise and SO icons as well as `Link`, `Mail`, `Repo`, `Star` and `Website`
+use filled paths; `Copy`, `CopyCheck`, `Globe`, `Share` and `X` use stroke-based paths.
+Both styles inherit `currentColor` by default.
 
 ### Enterprise
 
@@ -105,11 +108,12 @@ filled paths. Both styles inherit `currentColor` by default.
 ### Common
 
 <!-- icons-common:start -->
-- `Chain` - Chain link
 - `Copy`
 - `CopyCheck` - Copy with check
 - `Globe`
+- `Link` - Chain link
 - `Mail` - Envelope
+- `Repo` - Repository book
 - `Share` - Upload arrow with tray
 - `Star`
 - `Website` - Browser window
@@ -136,11 +140,12 @@ interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 | --- | --- | --- | --- |
 | `size` | `number \| string` | `24` | Sets both `width` and `height` on the `<svg>`. |
 | `color` | `string` | `'currentColor'` | Used as `stroke` for stroke icons and as `fill` for filled icons. |
-| `className` | `string` | Tailwind fallback | Applied to the `<svg>`. When omitted, icons fall back to `size-4`, plus `shrink-0` for filled icons. |
+| `className` | `string` | Tailwind fallback | Applied to the `<svg>`. When omitted, each icon supplies its own Tailwind fallback class (usually `size-4`; `Apple` uses `size-4 shrink-0`). |
 | `style` | `React.CSSProperties` | - | Inline style applied to the `<svg>`. |
 | other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
 
-Every icon renders with `viewBox="0 0 24 24"` and `aria-hidden="true"`.
+Every icon renders with a square `viewBox` sized to its artwork (usually
+`0 0 24 24`) and `aria-hidden="true"`.
 
 ## Accessibility
 

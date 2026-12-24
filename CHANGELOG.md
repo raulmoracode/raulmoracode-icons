@@ -15,6 +15,18 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - OpenCode project configuration in `.opencode/opencode.json` with the raulmoracode
   plugin set and the skills catalog (`https://skills.raulmoracode.com`) (#24).
+- `Repo` icon (#40).
+- `Link` icon, replacing `Chain` (#40).
+
+### Changed
+
+- `Website`, `Star`, `Github` and `Mail` icons updated with new filled SVG artwork
+  (#40).
+
+### Removed
+
+- **Breaking:** the `Chain` icon, its `Chain` export and the `@raulmoracode/icons/Chain`
+  subpath export were removed. Use `Link` / `@raulmoracode/icons/Link` instead (#40).
 
 ## [1.0.2] - 2026-10-02
 
