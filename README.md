@@ -257,6 +257,8 @@ and a clean install, and creates a GitHub Release from the changelog section. Se
 - [CONTRIBUTING.md](CONTRIBUTING.md) - setup, conventions and pull request workflow.
 - [ARQUITECTURE.md](ARQUITECTURE.md) - how the package, generator, build and CI fit together.
 - [docs/RELEASING.md](docs/RELEASING.md) - release policy, publishing gates and rollback.
+- [docs/MIGRATION.md](docs/MIGRATION.md) - upgrading from 1.x to 2.0.0 (including `Chain` -> `Link`).
+- [docs/adr/README.md](docs/adr/README.md) - architecture decision records.
 - [CHANGELOG.md](CHANGELOG.md) - version history.
 - [SECURITY.md](SECURITY.md) - how to report vulnerabilities privately.
 - [AGENTS.md](AGENTS.md) - repository instructions for AI coding agents.

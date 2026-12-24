@@ -63,6 +63,8 @@ src/types.ts                       shared IconProps contract
 | `.github/workflows/ci.yml` | GitHub Actions `test` job for pushes to `main` and pull requests. |
 | `.github/workflows/publish.yml` | Tag-triggered npm publish workflow with release gates. |
 | `docs/RELEASING.md` | Authoritative release, publishing and rollback policy. |
+| `docs/MIGRATION.md` | Upgrade guide for breaking changes (`Chain` -> `Link`). |
+| `docs/adr/` | Architecture Decision Records; see [docs/adr/README.md](docs/adr/README.md). |
 | `package.json` | Package metadata, scripts, dependencies and generated `exports`. |
 | `tsconfig.json` | TypeScript compiler configuration for the library build. |
 | `vitest.config.ts` | Test runner configuration (jsdom, React plugin, coverage). |
