@@ -54,7 +54,9 @@ passed without observing it; state explicitly what was not run.
 - `scripts/generate-registry.mjs` - dependency-free registry generator.
 - `package.json` - scripts, dependencies, peer dependency and generated `exports`.
 - `tsconfig.json`, `vitest.config.ts`, `biome.json` - build, test and lint configuration.
-- `.github/workflows/ci.yml` - `test` job on pushes/PRs and `publish` job on `v*` tags.
+- `.github/workflows/ci.yml` - `test` job on pushes to `main` and pull requests.
+- `.github/workflows/publish.yml` - gated npm publish workflow triggered by `v*` tags.
+- `docs/RELEASING.md` - authoritative release, publishing and rollback policy.
 - `.opencode/opencode.json` - project OpenCode plugins and skills catalog (dev tooling).
 - `README.md`, `ARQUITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md` -
   project docs.
@@ -100,8 +102,10 @@ and adding `<!-- icons-<group>:start -->` / `<!-- icons-<group>:end -->` markers
 - Do not add runtime dependencies. `react` stays a peer dependency only.
 - Avoid new dev dependencies unless the task requires them and the need is explained.
 - Do not hand-edit the `exports` map, change the package version, create or push git tags,
-  change publishing settings or modify `.github/workflows/ci.yml` unless the task
-  explicitly asks for it.
+  change publishing settings or modify `.github/workflows/ci.yml` or
+  `.github/workflows/publish.yml` unless the task explicitly asks for it. Release steps
+  follow `docs/RELEASING.md`; pushing a tag or publishing requires explicit user
+  authorization.
 - Do not remove or rewrite `.opencode/opencode.json` or the project's OpenCode setup as a
   side effect of unrelated work.
 - Never commit secrets, tokens or credentials.
@@ -133,6 +137,12 @@ Committed changes follow the repository's issue → branch → pull request flow
    zero to two `area:` labels, a `risk:` label only at level 2 or 3 (never both), and
    marks only with evidence (`breaking-change`, `needs-migration`, `ai-assisted`).
 
+Release PRs are the exception to the branch format: branch `release/<issue>-X.Y.Z`, title
+`chore(release): X.Y.Z`, containing the version bump in `package.json`, the `CHANGELOG.md`
+move from `[Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and version references in docs.
+After merge with green CI, tagging and publishing remain separate explicitly authorized
+actions; follow `docs/RELEASING.md`.
+
 Never commit directly to `main`. Do not force-push, rewrite published history, delete
 branches, merge pull requests, close issues, change labels, or publish releases unless
 the user explicitly asks for that specific action.
@@ -141,8 +151,8 @@ the user explicitly asks for that specific action.
 
 When a change alters behavior, scripts, tooling, release steps or conventions, update the
 affected docs in the same change: `README.md`, `ARQUITECTURE.md`, `CONTRIBUTING.md`,
-`CHANGELOG.md` (for user-visible changes) or this file. Do not leave docs contradicting
-the code.
+`docs/RELEASING.md`, `CHANGELOG.md` (for user-visible changes, under `[Unreleased]`) or
+this file. Do not leave docs contradicting the code.
 
 ## Reporting
 
