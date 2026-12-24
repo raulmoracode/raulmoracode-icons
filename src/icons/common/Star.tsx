@@ -1,3 +1,4 @@
+/** Five-pointed star */
 import type { IconProps } from '../../types';
 
 export function Star({

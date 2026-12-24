@@ -1,3 +1,4 @@
+/** Overlapping pages */
 import type { IconProps } from '../../types';
 
 export function Copy({
