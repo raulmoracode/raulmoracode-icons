@@ -52,8 +52,8 @@ pnpm run build
 
 - `src/icons/enterprise/` - filled company/product logos (`Apple`, `Github`).
 - `src/icons/so/` - filled operating-system logos (`Linux`, `Windows`).
-- `src/icons/common/` - general UI icons (`Chain`, `Copy`, `CopyCheck`, `Globe`, `Mail`,
-  `Share`, `Star`, `Website`, `X`).
+- `src/icons/common/` - general UI icons (`Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`,
+  `Repo`, `Share`, `Star`, `Website`, `X`).
 - `src/types.ts` - the shared `IconProps` interface.
 - `src/index.ts` - **generated** barrel of named exports.
 - `src/index.test.ts` - registry test that checks the barrel matches icon files.
@@ -131,13 +131,14 @@ the generated files are stale.
    ```
 
    Stroke icons use `fill="none"` with `stroke={color}`; filled icons use
-   `fill={color}`, no stroke, and the default fallback class `size-4 shrink-0`.
+   `fill={color}` with no stroke. When no `className` is passed, use a Tailwind fallback
+   class such as `size-4`.
 3. If the icon name is not self explanatory, add a single-line JSDoc comment at the top
    of the file, for example `/** Envelope */`. It becomes the icon description in the
    README and must be the first JSDoc block in the file.
 4. Add `src/icons/<group>/<Name>.test.tsx` following an existing test (for example
    `src/icons/common/Copy.test.tsx`). Cover default render, custom `size`, `color`,
-   `className`, `style`, `viewBox="0 0 24 24"` and `aria-hidden="true"`.
+   `className`, `style`, the icon's `viewBox` and `aria-hidden="true"`.
 5. Run `pnpm run generate`. This updates `src/index.ts`, the `exports` map in
    `package.json` and the README blocks. Commit those generated changes together with the
    icon and test files.
