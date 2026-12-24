@@ -7,7 +7,7 @@ for agent behavior and update the docs together.
 
 ## Project snapshot
 
-- **Package:** `@raulmoracode/icons`, version `1.0.2` in `package.json`, MIT license,
+- **Package:** `@raulmoracode/icons`, version `2.0.0` in `package.json`, MIT license,
   published to the public npm registry.
 - **What it is:** a React 19 SVG icon library written in TypeScript and built as native
   ESM. It currently ships 14 icons in three groups: `enterprise` (`Apple`, `Github`),

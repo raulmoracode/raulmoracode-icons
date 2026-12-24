@@ -19,6 +19,8 @@ written in TypeScript, built as ESM with type declarations, and published to npm
 - An ESM-aware bundler or runtime. The package is published as native ESM
   (`"type": "module"`).
 - TypeScript is optional; declaration files are included.
+- Node.js 24 or newer for install/build tooling (`engines.node` declares `>=24`; CI and
+  release tooling use Node 24 from `.nvmrc`).
 
 ## Installation
 
