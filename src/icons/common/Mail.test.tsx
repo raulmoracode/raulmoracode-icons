@@ -19,7 +19,7 @@ describe('Mail', () => {
   it('applies custom color', () => {
     const { container } = render(<Mail color="#ff0000" />);
     const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('stroke', '#ff0000');
+    expect(svg).toHaveAttribute('fill', '#ff0000');
   });
 
   it('applies custom className', () => {
@@ -37,7 +37,7 @@ describe('Mail', () => {
   it('has correct viewBox', () => {
     const { container } = render(<Mail />);
     const svg = container.querySelector('svg');
-    expect(svg).toHaveAttribute('viewBox', '0 0 21 21');
+    expect(svg).toHaveAttribute('viewBox', '0 0 24 24');
   });
 
   it('has aria-hidden', () => {
