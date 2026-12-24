@@ -40,10 +40,6 @@
       "types": "./dist/icons/so/Windows.d.ts",
       "import": "./dist/icons/so/Windows.js"
     },
-    "./Chain": {
-      "types": "./dist/icons/common/Chain.d.ts",
-      "import": "./dist/icons/common/Chain.js"
-    },
     "./Copy": {
       "types": "./dist/icons/common/Copy.d.ts",
       "import": "./dist/icons/common/Copy.js"
@@ -55,6 +51,10 @@
     "./Globe": {
       "types": "./dist/icons/common/Globe.d.ts",
       "import": "./dist/icons/common/Globe.js"
+    },
+    "./Link": {
+      "types": "./dist/icons/common/Link.d.ts",
+      "import": "./dist/icons/common/Link.js"
     },
     "./Mail": {
       "types": "./dist/icons/common/Mail.d.ts",
