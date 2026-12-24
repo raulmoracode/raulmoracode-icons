@@ -40,7 +40,7 @@ src/types.ts                       shared IconProps contract
         +--> biome               --> lint and format check
 
 .github/workflows/ci.yml
-  test job    : generate:check -> check -> test -> build (push main, PRs to main)
+  test job    : generate:check -> check -> typecheck -> test:coverage -> build
 .github/workflows/publish.yml
   publish job : on v* tag, validate tag/version/CHANGELOG/main + green CI, verify build
                 and tarball, publish latest|next with provenance, verify gitHead and
@@ -159,16 +159,18 @@ files in sync with `src/icons`.
 
 - **Runner:** Vitest 5 with the React plugin, `environment: 'jsdom'`, `globals: true`
   and setup file `src/test-setup.ts`. Test files match `src/**/*.test.{ts,tsx}`.
-- **Coverage:** V8 coverage is configured in `vitest.config.ts` with text, JSON and HTML
-  reporters, excluding tests, declarations and `dist`; there is no dedicated coverage
-  npm script, so it is invoked through the Vitest CLI.
+- **Coverage:** V8 coverage is configured in `vitest.config.ts` with text, JSON and
+  HTML reporters, excluding tests, declarations and `dist`. `pnpm run test:coverage`
+  enforces thresholds (90% lines/statements/functions, 85% branches).
 - **Component tests:** every icon has its own test file with cases for default render,
   custom `size`, custom `color`, custom `className`, custom `style`, `viewBox` and
   `aria-hidden`.
-- **Registry test:** `src/index.test.ts` scans the three icon directories, derives the
-  expected sorted icon names and asserts that the barrel exports exactly those names and
-  that every export is a function. A missing, extra or renamed export fails this test.
-- **Baseline:** the suite currently runs 14 test files and 106 tests.
+- **Registry test:** `src/index.test.ts` discovers icon group directories dynamically,
+  derives the expected sorted icon names and asserts that the barrel exports exactly
+  those names as functions, every icon has a sibling `.test.tsx` file and every icon has
+  a matching package subpath export. A missing, extra or renamed export fails this test.
+- **Baseline:** the suite covers every icon and the registry; run `pnpm test` for the
+  current file/test counts.
 
 ## Lint, format and type safety
 
@@ -179,9 +181,10 @@ files in sync with `src/icons`.
   `*.yml` and `*.yaml`; unknown files are ignored.
 - **Scripts:** `pnpm run check` runs `biome check .`; `pnpm run format` runs
   `biome format --write .`.
-- **TypeScript:** the build compiles `src/` in strict mode. Tests and `src/test-setup.ts`
+- **TypeScript:** the build compiles `src/` in strict mode; tests and `src/test-setup.ts`
   are excluded from `tsconfig.json`, so test files are transformed by Vitest rather than
-  type-checked by the build.
+  type-checked by the build. `pnpm run typecheck` uses `tsconfig.test.json` (`noEmit`) to
+  typecheck source and test files together, and CI runs it before tests.
 
 ## CI/CD and release flow
 
@@ -190,7 +193,7 @@ files in sync with `src/icons`.
 
 - **`test`** runs on `push` to `main` and `pull_request` to `main`: checkout, pnpm
   setup, Node setup, `pnpm install --frozen-lockfile`, then `pnpm run generate:check`,
-  `pnpm run check`, `pnpm run test` and `pnpm run build`.
+  `pnpm run check`, `pnpm run typecheck`, `pnpm run test:coverage` and `pnpm run build`.
 
 `.github/workflows/publish.yml` is the only tag-triggered workflow and implements the
 policy in [docs/RELEASING.md](docs/RELEASING.md). It has `contents: write`,
@@ -202,7 +205,8 @@ publishing it verifies:
 - the tag version equals `package.json` version and is not already published on npm;
 - `CHANGELOG.md` has a `## [<version>]` section;
 - the tagged commit is an ancestor of `main` and the `test` check is green on it;
-- frozen install, `generate:check`, `check`, `test` and `build` all pass;
+- frozen install, `generate:check`, `check`, `typecheck`, `test:coverage` and `build`
+  all pass;
 - `dist/index.js` and `dist/index.d.ts` exist and the compiled exports match the
   subpath `exports` in `package.json`;
 - the tarball ships `dist/index.js`, `dist/index.d.ts`, `package.json`, `README.md` and

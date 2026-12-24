@@ -34,8 +34,10 @@ pnpm install
 | `pnpm run generate` | Regenerates `src/index.ts`, `package.json` `exports` and the generated blocks in `README.md`. |
 | `pnpm run generate:check` | Verifies generated files are up to date without writing; fails on drift. Runs in CI. |
 | `pnpm run check` | Runs Biome lint and format checks. |
+| `pnpm run typecheck` | Typechecks source and test files with `tsconfig.test.json`. |
 | `pnpm run format` | Formats files with Biome (`biome format --write .`). |
 | `pnpm test` | Runs the Vitest suite once. |
+| `pnpm run test:coverage` | Runs Vitest with V8 coverage thresholds. |
 | `pnpm run test:watch` | Runs Vitest in watch mode. |
 | `pnpm run prepublishOnly` | Runs the build before publishing; npm triggers it automatically during `npm publish`. |
 
@@ -44,7 +46,8 @@ Before opening a pull request, run the same checks as CI:
 ```bash
 pnpm run generate:check
 pnpm run check
-pnpm run test
+pnpm run typecheck
+pnpm run test:coverage
 pnpm run build
 ```
 
@@ -142,7 +145,8 @@ the generated files are stale.
 5. Run `pnpm run generate`. This updates `src/index.ts`, the `exports` map in
    `package.json` and the README blocks. Commit those generated changes together with the
    icon and test files.
-6. Run `pnpm run generate:check`, `pnpm run check`, `pnpm test` and `pnpm run build`.
+6. Run `pnpm run generate:check`, `pnpm run check`, `pnpm run typecheck`,
+   `pnpm run test:coverage` and `pnpm run build`.
 
 Two icons can be added in parallel branches without conflicting because they do not edit
 shared registration files by hand; the generator resolves the registration after merge.
@@ -216,8 +220,9 @@ Label the issue and pull request using the repository's catalog labels:
 - marks (`breaking-change`, `needs-migration`, `ai-assisted`) only when the diff or a
   declaration supports them.
 
-Every required CI check (`generate:check`, `check`, `test`, `build`) must pass before
-merge. Do not change generated files or push unrelated changes to make checks pass.
+Every required CI check (`generate:check`, `check`, `typecheck`, `test:coverage`,
+`build`) must pass before merge. Do not change generated files or push unrelated changes
+to make checks pass.
 
 ## Issues
 
@@ -243,10 +248,11 @@ Releases follow [docs/RELEASING.md](docs/RELEASING.md). In short:
 3. Merge the release PR with green CI. Pushing tags requires explicit authorization:
    create the annotated tag `vX.Y.Z` on the release commit on `main` and push it.
 4. `.github/workflows/publish.yml` then validates the tag, version, CHANGELOG section,
-   main ancestry and green `test` check, runs `generate:check`, `check`, `test` and
-   `build`, verifies the build and tarball contents, publishes to npm with provenance
-   (`latest` for stable, `next` for `X.Y.Z-rc.N`), checks npm `gitHead` and a clean
-   install, and creates a GitHub Release from the changelog section.
+   main ancestry and green `test` check, runs `generate:check`, `check`, `typecheck`,
+   `test:coverage` and `build`, verifies the build and tarball contents, publishes to
+   npm with provenance (`latest` for stable, `next` for `X.Y.Z-rc.N`), checks npm
+   `gitHead` and a clean install, and creates a GitHub Release from the changelog
+   section.
 
 Major releases are published first as a release candidate (`vX.Y.Z-rc.N` tag, `next`
 dist-tag), installed and validated from npm, and only then published as stable on

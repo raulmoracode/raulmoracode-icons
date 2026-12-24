@@ -103,7 +103,9 @@
     "check": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test:coverage": "vitest run --coverage"
   },
   "peerDependencies": {
     "react": "^19.0.0"
