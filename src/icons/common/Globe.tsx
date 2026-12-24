@@ -1,4 +1,4 @@
-import type { IconProps } from '../../types';
+import type { IconProps } from '../../types.js';
 
 export function Globe({
   size = 24,
@@ -19,8 +19,8 @@ export function Globe({
       strokeLinejoin="round"
       className={className || 'size-4'}
       style={style}
-      {...props}
       aria-hidden="true"
+      {...props}
     >
       <circle cx="12" cy="12" r="10" />
       <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />

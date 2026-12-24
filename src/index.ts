@@ -1,3 +1,5 @@
+export type { IconProps } from './types.js';
+
 //ENTERPRISE
 export { Apple } from './icons/enterprise/Apple.js';
 export { Github } from './icons/enterprise/Github.js';
