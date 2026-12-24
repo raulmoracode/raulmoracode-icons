@@ -1,11 +1,36 @@
 # @raulmoracode/icons
 
-Icon library for RaulMoraCode projects.
+React icon library for RaulMoraCode projects. It ships focused SVG icon components
+written in TypeScript, built as ESM with type declarations, and published to npm as
+`@raulmoracode/icons`.
+
+- **React 19 ready:** icon components are typed with the SVG props from React.
+- **Tree-shakeable:** named imports from the package root or individual subpath imports
+  such as `@raulmoracode/icons/Mail`, with `"sideEffects": false` in `package.json`.
+- **Zero runtime dependencies:** `react` is a peer dependency only.
+- **Generated catalog:** the barrel file, `package.json` subpath exports and the icon
+  blocks in this README are generated from `src/icons` and checked in CI.
+- **Consistent defaults:** 24x24 viewBox, `currentColor`, decorative by default.
+
+## Requirements
+
+- React 19 (`peerDependencies` declares `^19.0.0`).
+- An ESM-aware bundler or runtime. The package is published as native ESM
+  (`"type": "module"`).
+- TypeScript is optional; declaration files are included.
 
 ## Installation
 
 ```bash
 npm install @raulmoracode/icons
+```
+
+```bash
+pnpm add @raulmoracode/icons
+```
+
+```bash
+yarn add @raulmoracode/icons
 ```
 
 ## Usage
@@ -44,10 +69,24 @@ Each icon can also be imported individually to keep your bundle small:
 import { Mail } from "@raulmoracode/icons/Mail";
 ```
 
+Every icon has a matching subpath export named after its component, for example
+`@raulmoracode/icons/Apple`, `@raulmoracode/icons/Mail` or `@raulmoracode/icons/X`.
+The `exports` map in `package.json` is generated, so new icons become available as
+subpath imports after running `pnpm run generate`.
+
 ## Available Icons
 
 The icon lists and the usage example above are generated from `src/icons` by
 `pnpm run generate`. Add the icon file and run the command, do not edit those blocks by hand.
+
+Icons are grouped by purpose:
+
+- **Enterprise:** company and product logos.
+- **SO:** operating-system logos.
+- **Common:** general UI glyphs.
+
+Most icons use stroke-based paths, while the Enterprise and SO logos and `Website` use
+filled paths. Both styles inherit `currentColor` by default.
 
 ### Enterprise
 
@@ -77,53 +116,136 @@ The icon lists and the usage example above are generated from `src/icons` by
 - `X` - Cross
 <!-- icons-common:end -->
 
+Descriptions come from the first JSDoc comment on an icon component, so adding or
+improving a description is done in the icon source file before regenerating.
+
 ## Props
 
-All icons accept the following props:
+All icons accept the following props and extend
+`React.SVGAttributes<SVGSVGElement>`, so any remaining SVG attribute is forwarded to the
+rendered `<svg>` element:
 
 ```ts
-interface IconProps {
+interface IconProps extends React.SVGAttributes<SVGSVGElement> {
   size?: number | string;
   color?: string;
-  className?: string;
-  style?: React.CSSProperties;
 }
 ```
 
+| Prop | Type | Default | Behavior |
+| --- | --- | --- | --- |
+| `size` | `number \| string` | `24` | Sets both `width` and `height` on the `<svg>`. |
+| `color` | `string` | `'currentColor'` | Used as `stroke` for stroke icons and as `fill` for filled icons. |
+| `className` | `string` | Tailwind fallback | Applied to the `<svg>`. When omitted, icons fall back to `size-4`, plus `shrink-0` for filled icons. |
+| `style` | `React.CSSProperties` | - | Inline style applied to the `<svg>`. |
+| other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
+
+Every icon renders with `viewBox="0 0 24 24"` and `aria-hidden="true"`.
+
+## Accessibility
+
+Icons are decorative by default (`aria-hidden="true"`), which is the right choice when
+text or another control already provides the accessible name.
+
+When an icon carries meaning on its own, disable the default hidden state and add an
+accessible name through the forwarded SVG props:
+
+```tsx
+<Mail aria-hidden={false} role="img" aria-label="Messages" />
+```
+
+Because `currentColor` is the default, icons inherit the surrounding text color unless
+`color` is passed explicitly.
+
 ## Development
+
+Prerequisites: Node.js 22 (the version used in CI) and pnpm 9 (the version used in CI).
+The repository tracks `pnpm-lock.yaml` and `pnpm-workspace.yaml`.
 
 ```bash
 # Install dependencies
 pnpm install
 
-# Build
+# Build the library into dist/ with tsc
 pnpm run build
 
-# Check formatting
+# Check formatting and lint rules with Biome
 pnpm run check
 
-# Format code
+# Format files with Biome
 pnpm run format
 
-# Run tests
+# Run the Vitest suite once
 pnpm test
 
-# Regenerate the icon registry (src/index.ts, package.json exports, README)
+# Run the Vitest suite in watch mode
+pnpm run test:watch
+
+# Regenerate src/index.ts, package.json exports and README generated blocks
 pnpm run generate
 
-# Verify the registry is up to date (runs on CI)
+# Verify the generated files are up to date (runs on CI)
 pnpm run generate:check
 ```
 
 ### Adding a new icon
 
-1. Create `src/icons/<group>/<Name>.tsx`, the component must be named exactly like the file.
-2. Add `src/icons/<group>/<Name>.test.tsx` next to it, following an existing icon test.
-3. Add a single line `/** Description */` JSDoc if the name is not self explanatory, it feeds the
-   icon list above.
+1. Create `src/icons/<group>/<Name>.tsx`. The component must be a named export matching
+   the file name exactly, for example `export function Mail(`.
+2. Add `src/icons/<group>/<Name>.test.tsx` next to it, following an existing icon test
+   (render, custom `size`, `color`, `className`, `style`, `viewBox` and `aria-hidden`).
+3. Add a single-line `/** Description */` JSDoc comment above the component if the name
+   is not self explanatory; it becomes the icon description in the README and must be
+   the first JSDoc block in the file.
 4. Run `pnpm run generate` and commit the regenerated files.
 
-Never edit `src/index.ts`, the `exports` map in `package.json` or the generated README blocks by
-hand, `pnpm run generate:check` runs on CI and fails when they are out of date. Keeping them
-generated means an icon PR only adds `Icon.tsx` and `Icon.test.tsx`, so two icons can be added in
-parallel without conflicting.
+Never edit `src/index.ts`, the `exports` map in `package.json` or the generated README
+blocks by hand. `pnpm run generate:check` runs on CI and fails when they are out of date.
+Keeping them generated means an icon PR only adds `Icon.tsx` and `Icon.test.tsx`, so two
+icons can be added in parallel without conflicting.
+
+The generator itself lives in `scripts/generate-registry.mjs`. It scans the `enterprise`,
+`so` and `common` groups, validates that each component name matches its file name and
+rebuilds the three generated outputs in one pass. If you add a new icon group, the group
+list in that script must be extended too.
+
+## Testing and checks
+
+- **Tests:** Vitest with `jsdom` and Testing Library (`@testing-library/jest-dom`). Every
+  icon has its own test file, and `src/index.test.ts` verifies that every icon file is
+  exported from the barrel exactly once as a component.
+- **Lint and formatting:** Biome 2.5 with 2-space indentation, single quotes, semicolons
+  and `es5` trailing commas.
+- **Build:** `tsc` emits ESM JavaScript, `.d.ts` declarations and declaration maps into
+  `dist/`.
+
+The CI workflow in `.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile`,
+`pnpm run generate:check`, `pnpm run check`, `pnpm run test` and `pnpm run build` for
+pushes to `main` and pull requests to `main`. Releases are handled by the separate
+tag-triggered `.github/workflows/publish.yml` workflow.
+
+## Releases
+
+Releases follow [Semantic Versioning](https://semver.org/) and the policy in
+[docs/RELEASING.md](docs/RELEASING.md). Version bumps and release notes are prepared in
+a `release/<issue>-X.Y.Z` pull request titled `chore(release): X.Y.Z`; after it merges
+with CI green, an annotated `vX.Y.Z` tag is created on `main` (pushing tags requires
+explicit authorization).
+
+Pushing a tag starts `.github/workflows/publish.yml`, which validates the tag shape,
+the `package.json` version, that the version is not already published, the matching
+`CHANGELOG.md` section, main ancestry and green CI, runs the full check sequence,
+verifies the build and tarball contents, publishes to npm with provenance to `latest`
+(stable) or `next` (release candidates such as `X.Y.Z-rc.N`), verifies npm `gitHead`
+and a clean install, and creates a GitHub Release from the changelog section. See
+[CHANGELOG.md](CHANGELOG.md) for the release history.
+
+## Project documentation
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) - setup, conventions and pull request workflow.
+- [ARQUITECTURE.md](ARQUITECTURE.md) - how the package, generator, build and CI fit together.
+- [docs/RELEASING.md](docs/RELEASING.md) - release policy, publishing gates and rollback.
+- [CHANGELOG.md](CHANGELOG.md) - version history.
+- [SECURITY.md](SECURITY.md) - how to report vulnerabilities privately.
+- [AGENTS.md](AGENTS.md) - repository instructions for AI coding agents.
+- [LICENSE](LICENSE) - MIT license, Copyright (c) 2026 RaulMoraCode.
