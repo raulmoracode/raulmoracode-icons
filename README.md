@@ -221,20 +221,30 @@ list in that script must be extended too.
 
 The CI workflow in `.github/workflows/ci.yml` runs `pnpm install --frozen-lockfile`,
 `pnpm run generate:check`, `pnpm run check`, `pnpm run test` and `pnpm run build` for
-pushes to `main`, pull requests to `main` and `v*` tags.
+pushes to `main` and pull requests to `main`. Releases are handled by the separate
+tag-triggered `.github/workflows/publish.yml` workflow.
 
 ## Releases
 
-The package is published to the public npm registry. Releases follow Semantic Versioning:
-version bumps update `package.json` through a pull request, and pushing a `v*` tag runs
-the `publish` job, which rebuilds the package and publishes it with
-`npm publish --provenance --access public` using the `NPM_TOKEN` secret. See
+Releases follow [Semantic Versioning](https://semver.org/) and the policy in
+[docs/RELEASING.md](docs/RELEASING.md). Version bumps and release notes are prepared in
+a `release/<issue>-X.Y.Z` pull request titled `chore(release): X.Y.Z`; after it merges
+with CI green, an annotated `vX.Y.Z` tag is created on `main` (pushing tags requires
+explicit authorization).
+
+Pushing a tag starts `.github/workflows/publish.yml`, which validates the tag shape,
+the `package.json` version, that the version is not already published, the matching
+`CHANGELOG.md` section, main ancestry and green CI, runs the full check sequence,
+verifies the build and tarball contents, publishes to npm with provenance to `latest`
+(stable) or `next` (release candidates such as `X.Y.Z-rc.N`), verifies npm `gitHead`
+and a clean install, and creates a GitHub Release from the changelog section. See
 [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 ## Project documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) - setup, conventions and pull request workflow.
 - [ARQUITECTURE.md](ARQUITECTURE.md) - how the package, generator, build and CI fit together.
+- [docs/RELEASING.md](docs/RELEASING.md) - release policy, publishing gates and rollback.
 - [CHANGELOG.md](CHANGELOG.md) - version history.
 - [SECURITY.md](SECURITY.md) - how to report vulnerabilities privately.
 - [AGENTS.md](AGENTS.md) - repository instructions for AI coding agents.
