@@ -196,8 +196,11 @@ files in sync with `src/icons`.
   `pnpm run check`, `pnpm run typecheck`, `pnpm run test:coverage` and `pnpm run build`.
 
 `.github/workflows/publish.yml` is the only tag-triggered workflow and implements the
-policy in [docs/RELEASING.md](docs/RELEASING.md). It has `contents: write`,
-`checks: read` and `id-token: write` permissions and runs on pushes of `v*` tags. Before
+policy in [docs/RELEASING.md](docs/RELEASING.md). It runs on pushes of `v*` tags with a
+non-cancelling `publish-${{ github.ref }}` concurrency group, a 30-minute timeout,
+`persist-credentials: false` on checkout, SHA-pinned actions, workflow-level
+`contents: read`, job-level `contents: write`, `checks: read` and `id-token: write`,
+and `GH_TOKEN` scoped only to the steps that call `gh`. Before
 publishing it verifies:
 
 - the tag matches `vX.Y.Z` or `vX.Y.Z-rc.N` (`-rc.N` maps to the `next` dist-tag,
