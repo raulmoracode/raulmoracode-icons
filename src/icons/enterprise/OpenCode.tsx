@@ -19,11 +19,8 @@ export function OpenCode({
       aria-hidden="true"
       {...props}
     >
-      <path d="M180 240H60V120H180V240Z" />
-      <path
-        d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z"
-        fillOpacity={0.25}
-      />
+      <path d="M180 240H60V120H180V240Z" fillOpacity={0.3} />
+      <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" />
     </svg>
   );
 }
