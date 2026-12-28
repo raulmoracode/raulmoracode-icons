@@ -40,7 +40,7 @@ yarn add @raulmoracode/icons
 
 <!-- usage:start -->
 ```tsx
-import { Apple, Github } from "@raulmoracode/icons";
+import { Apple, Github, OpenCode } from "@raulmoracode/icons";
 import { Linux, Windows } from "@raulmoracode/icons";
 import { Copy, CopyCheck, Globe, Link, Mail, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
 
@@ -49,6 +49,7 @@ function App() {
     <div>
       <Apple size={24} />
       <Github size={24} />
+      <OpenCode size={24} />
       <Linux size={24} />
       <Windows size={24} />
       <Copy size={24} />
@@ -89,8 +90,9 @@ Icons are grouped by purpose:
 - **SO:** operating-system logos.
 - **Common:** general UI glyphs.
 
-The Enterprise and SO icons as well as `Link`, `Mail`, `Repo`, `Star` and `Website`
-use filled paths; `Copy`, `CopyCheck`, `Globe`, `Share` and `X` use stroke-based paths.
+The Enterprise icons (`Apple`, `Github`, `OpenCode`) and SO icons (`Linux`, `Windows`) as
+well as `Link`, `Mail`, `Repo`, `Star` and `Website` use filled paths; `Copy`, `CopyCheck`,
+`Globe`, `Share` and `X` use stroke-based paths.
 Both styles inherit `currentColor` by default.
 
 ### Enterprise
@@ -98,6 +100,7 @@ Both styles inherit `currentColor` by default.
 <!-- icons-enterprise:start -->
 - `Apple` - Apple logo
 - `Github` - GitHub logo
+- `OpenCode` - OpenCode logo
 <!-- icons-enterprise:end -->
 
 ### SO
@@ -154,7 +157,8 @@ import type { IconProps } from "@raulmoracode/icons";
 | other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
 
 Every icon renders with a `viewBox` sized to its artwork (`0 0 24 24` for most icons,
-`0 0 16 16` for `Github` and `0 0 448 512` for `Linux`) and `aria-hidden="true"`.
+`0 0 16 16` for `Github`, `0 0 448 512` for `Linux` and `0 0 240 300` for `OpenCode`) and
+`aria-hidden="true"`.
 
 ## Accessibility
 
