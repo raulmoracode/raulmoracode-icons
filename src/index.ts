@@ -3,6 +3,7 @@ export type { IconProps } from './types.js';
 //ENTERPRISE
 export { Apple } from './icons/enterprise/Apple.js';
 export { Github } from './icons/enterprise/Github.js';
+export { OpenCode } from './icons/enterprise/OpenCode.js';
 
 //SO
 export { Linux } from './icons/so/Linux.js';

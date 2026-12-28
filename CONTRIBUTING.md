@@ -54,7 +54,7 @@ pnpm run build
 
 ## Project layout
 
-- `src/icons/enterprise/` - filled company/product logos (`Apple`, `Github`).
+- `src/icons/enterprise/` - filled company/product logos (`Apple`, `Github`, `OpenCode`).
 - `src/icons/so/` - filled operating-system logos (`Linux`, `Windows`).
 - `src/icons/common/` - general UI icons (`Copy`, `CopyCheck`, `Globe`, `Light`, `Link`,
   `Mail`, `Repo`, `Share`, `Star`, `Website`, `X`).

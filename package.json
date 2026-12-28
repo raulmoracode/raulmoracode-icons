@@ -36,6 +36,10 @@
       "types": "./dist/icons/enterprise/Github.d.ts",
       "import": "./dist/icons/enterprise/Github.js"
     },
+    "./OpenCode": {
+      "types": "./dist/icons/enterprise/OpenCode.d.ts",
+      "import": "./dist/icons/enterprise/OpenCode.js"
+    },
     "./Linux": {
       "types": "./dist/icons/so/Linux.d.ts",
       "import": "./dist/icons/so/Linux.js"
