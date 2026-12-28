@@ -13,6 +13,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- `Icon` icon (#115).
 - `Palette` icon (#110).
 - `Language` icon (#109).
 - `Plugin` icon (#108).

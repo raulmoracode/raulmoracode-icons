@@ -60,6 +60,10 @@
       "types": "./dist/icons/common/Globe.d.ts",
       "import": "./dist/icons/common/Globe.js"
     },
+    "./Icon": {
+      "types": "./dist/icons/common/Icon.d.ts",
+      "import": "./dist/icons/common/Icon.js"
+    },
     "./Language": {
       "types": "./dist/icons/common/Language.d.ts",
       "import": "./dist/icons/common/Language.js"
