@@ -64,6 +64,10 @@
       "types": "./dist/icons/common/Mail.d.ts",
       "import": "./dist/icons/common/Mail.js"
     },
+    "./Palette": {
+      "types": "./dist/icons/common/Palette.d.ts",
+      "import": "./dist/icons/common/Palette.js"
+    },
     "./Repo": {
       "types": "./dist/icons/common/Repo.d.ts",
       "import": "./dist/icons/common/Repo.js"
