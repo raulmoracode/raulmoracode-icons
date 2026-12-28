@@ -42,7 +42,7 @@ yarn add @raulmoracode/icons
 ```tsx
 import { Apple, Github } from "@raulmoracode/icons";
 import { Linux, Windows } from "@raulmoracode/icons";
-import { Copy, CopyCheck, Globe, Link, Mail, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
+import { Copy, CopyCheck, Globe, Icon, Link, Mail, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
 
 function App() {
   return (
@@ -54,6 +54,7 @@ function App() {
       <Copy size={24} />
       <CopyCheck size={24} />
       <Globe size={24} />
+      <Icon size={24} />
       <Link size={24} />
       <Mail size={24} />
       <Repo size={24} />
@@ -90,7 +91,8 @@ Icons are grouped by purpose:
 - **Common:** general UI glyphs.
 
 The Enterprise and SO icons as well as `Link`, `Mail`, `Repo`, `Star` and `Website`
-use filled paths; `Copy`, `CopyCheck`, `Globe`, `Share` and `X` use stroke-based paths.
+use filled paths; `Copy`, `CopyCheck`, `Globe`, `Icon`, `Share` and `X` use
+stroke-based paths.
 Both styles inherit `currentColor` by default.
 
 ### Enterprise
@@ -113,6 +115,7 @@ Both styles inherit `currentColor` by default.
 - `Copy` - Overlapping pages
 - `CopyCheck` - Copy with check
 - `Globe` - Globe with meridians
+- `Icon` - Sticker face
 - `Link` - Chain link
 - `Mail` - Envelope
 - `Repo` - Repository book
