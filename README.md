@@ -118,7 +118,7 @@ Both styles inherit `currentColor` by default.
 - `Light` - Light bulb
 - `Link` - Chain link
 - `Mail` - Envelope
-- `Plugin` - Plugin plug
+- `Plugin` - Plugin unplug
 - `Repo` - Repository book
 - `Share` - Upload arrow with tray
 - `Star` - Five-pointed star
