@@ -144,9 +144,9 @@ For a bad pre-release, move `next` to the previous RC or to the stable release w
 
 ## 9. Current policy state
 
-- `2.0.0` is the current stable release under this policy: it starts the new release
-  line, closes the legacy 1.x line and re-baselines the package at `2.0.0` (see
-  `CHANGELOG.md` and [ADR 0002](adr/0002-versioning-rebaseline-2.0.0.md)).
+- `2.1.0` is the current stable release under this policy: it continues the 2.x release
+  line started at `2.0.0` and adds the new icon set (see `CHANGELOG.md`; the 2.0.0
+  re-baseline is recorded in [ADR 0002](adr/0002-versioning-rebaseline-2.0.0.md)).
 - `1.0.2` is frozen as the last stable 1.x release for rollback; no new features are
   planned on 1.x.
 - The legacy history is recorded and not rewritten: the `v1.1.0` git tag was never
