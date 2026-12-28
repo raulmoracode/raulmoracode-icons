@@ -24,7 +24,7 @@ describe('Icon contract', () => {
     expect(ICONS.map(([name]) => name).sort()).toEqual(
       Object.keys(icons).sort()
     );
-    expect(ICONS).toHaveLength(16);
+    expect(ICONS).toHaveLength(17);
   });
 
   it.each(ICONS)('%s exposes the default attributes', (name, Icon) => {

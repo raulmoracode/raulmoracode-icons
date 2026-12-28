@@ -13,6 +13,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- `Plugin` icon (#108).
 - `Light` icon (#107).
 - `OpenCode` icon (#101).
 

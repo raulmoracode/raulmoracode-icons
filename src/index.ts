@@ -16,6 +16,7 @@ export { Globe } from './icons/common/Globe.js';
 export { Light } from './icons/common/Light.js';
 export { Link } from './icons/common/Link.js';
 export { Mail } from './icons/common/Mail.js';
+export { Plugin } from './icons/common/Plugin.js';
 export { Repo } from './icons/common/Repo.js';
 export { Share } from './icons/common/Share.js';
 export { Star } from './icons/common/Star.js';
