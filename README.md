@@ -42,7 +42,7 @@ yarn add @raulmoracode/icons
 ```tsx
 import { Apple, Github, OpenCode } from "@raulmoracode/icons";
 import { Linux, Windows } from "@raulmoracode/icons";
-import { Copy, CopyCheck, Create, Globe, Light, Link, Mail, Plugin, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
+import { Copy, CopyCheck, Create, Globe, Icon, Language, Light, Link, Mail, Palette, Plugin, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
 
 function App() {
   return (
@@ -56,9 +56,12 @@ function App() {
       <CopyCheck size={24} />
       <Create size={24} />
       <Globe size={24} />
+      <Icon size={24} />
+      <Language size={24} />
       <Light size={24} />
       <Link size={24} />
       <Mail size={24} />
+      <Palette size={24} />
       <Plugin size={24} />
       <Repo size={24} />
       <Share size={24} />
@@ -120,9 +123,12 @@ Both styles inherit `currentColor` by default.
 - `CopyCheck` - Copy with check
 - `Create` - Pencil and ruler
 - `Globe` - Globe with meridians
+- `Icon` - Sticker face
+- `Language` - Language selector
 - `Light` - Light bulb
 - `Link` - Chain link
 - `Mail` - Envelope
+- `Palette` - Color palette
 - `Plugin` - Plugin unplug
 - `Repo` - Repository book
 - `Share` - Upload arrow with tray
