@@ -42,7 +42,7 @@ yarn add @raulmoracode/icons
 ```tsx
 import { Apple, Github } from "@raulmoracode/icons";
 import { Linux, Windows } from "@raulmoracode/icons";
-import { Copy, CopyCheck, Globe, Link, Mail, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
+import { Copy, CopyCheck, Globe, Language, Link, Mail, Palette, Repo, Share, Star, Website, X } from "@raulmoracode/icons";
 
 function App() {
   return (
@@ -54,8 +54,10 @@ function App() {
       <Copy size={24} />
       <CopyCheck size={24} />
       <Globe size={24} />
+      <Language size={24} />
       <Link size={24} />
       <Mail size={24} />
+      <Palette size={24} />
       <Repo size={24} />
       <Share size={24} />
       <Star size={24} />
@@ -113,8 +115,10 @@ Both styles inherit `currentColor` by default.
 - `Copy` - Overlapping pages
 - `CopyCheck` - Copy with check
 - `Globe` - Globe with meridians
+- `Language` - Language selector
 - `Link` - Chain link
 - `Mail` - Envelope
+- `Palette` - Color palette
 - `Repo` - Repository book
 - `Share` - Upload arrow with tray
 - `Star` - Five-pointed star
@@ -154,7 +158,8 @@ import type { IconProps } from "@raulmoracode/icons";
 | other SVG props | `React.SVGAttributes<SVGSVGElement>` | - | Forwarded to the `<svg>`, including event handlers, `role` and ARIA attributes. |
 
 Every icon renders with a `viewBox` sized to its artwork (`0 0 24 24` for most icons,
-`0 0 16 16` for `Github` and `0 0 448 512` for `Linux`) and `aria-hidden="true"`.
+`0 0 16 16` for `Github`, `0 0 448 512` for `Linux` and `0 0 512 512` for `Language`) and
+`aria-hidden="true"`.
 
 ## Accessibility
 

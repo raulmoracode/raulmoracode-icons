@@ -7,6 +7,7 @@ import * as icons from '../index';
 const FILLED_ICONS = new Set([
   'Apple',
   'Github',
+  'Language',
   'Linux',
   'Windows',
   'Link',
@@ -23,7 +24,7 @@ describe('Icon contract', () => {
     expect(ICONS.map(([name]) => name).sort()).toEqual(
       Object.keys(icons).sort()
     );
-    expect(ICONS).toHaveLength(14);
+    expect(ICONS).toHaveLength(16);
   });
 
   it.each(ICONS)('%s exposes the default attributes', (name, Icon) => {

@@ -56,6 +56,10 @@
       "types": "./dist/icons/common/Globe.d.ts",
       "import": "./dist/icons/common/Globe.js"
     },
+    "./Language": {
+      "types": "./dist/icons/common/Language.d.ts",
+      "import": "./dist/icons/common/Language.js"
+    },
     "./Link": {
       "types": "./dist/icons/common/Link.d.ts",
       "import": "./dist/icons/common/Link.js"
@@ -63,6 +67,10 @@
     "./Mail": {
       "types": "./dist/icons/common/Mail.d.ts",
       "import": "./dist/icons/common/Mail.js"
+    },
+    "./Palette": {
+      "types": "./dist/icons/common/Palette.d.ts",
+      "import": "./dist/icons/common/Palette.js"
     },
     "./Repo": {
       "types": "./dist/icons/common/Repo.d.ts",
