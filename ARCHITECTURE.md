@@ -51,9 +51,9 @@ src/types.ts                       shared IconProps contract
 
 | Path | Role |
 | --- | --- |
-| `src/icons/enterprise/` | Filled company/product logos: `Apple`, `Github`. |
+| `src/icons/enterprise/` | Filled company/product logos: `Apple`, `Github`, `OpenCode`. |
 | `src/icons/so/` | Filled operating-system logos: `Linux`, `Windows`. |
-| `src/icons/common/` | General UI icons: `Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`, `Palette`, `Repo`, `Share`, `Star`, `Website`, `X`. |
+| `src/icons/common/` | General UI icons: `Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`, `Repo`, `Share`, `Star`, `Website`, `X`. |
 | `src/types.ts` | `IconProps` interface shared by every icon component. |
 | `src/index.ts` | Generated barrel exporting every icon component. |
 | `src/index.test.ts` | Registry consistency test: exported names must equal icon files. |
@@ -101,7 +101,7 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
    `SVGAttributes<SVGSVGElement>` with `size?: number | string` and `color?: string`.
 3. Defaults: `size = 24`, `color = 'currentColor'`, `width`/`height` set from `size`,
    and a `viewBox` sized to the artwork (usually `0 0 24 24`; `Github` uses
-   `0 0 16 16` and `Linux` uses `0 0 448 512`).
+   `0 0 16 16`, `Linux` uses `0 0 448 512` and `OpenCode` uses `0 0 240 300`).
 4. `className` is applied to the `<svg>`; when omitted, the icon supplies its own
    Tailwind fallback class (usually `size-4`; `Apple` uses `size-4 shrink-0`).
 5. Remaining props are spread onto the `<svg>` after the defaults, so callers can
@@ -111,9 +111,9 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
    decorative.
 7. Stroke icons use `fill="none"`, `stroke={color}`, `strokeWidth="2"`,
    `strokeLinecap="round"` and `strokeLinejoin="round"`. Filled icons use
-   `fill={color}` with no stroke. Enterprise and SO icons plus `Link`, `Mail`, `Repo`,
-   `Star` and `Website` are filled; `Copy`, `CopyCheck`, `Globe`, `Palette`, `Share` and
-   `X` are stroke-based.
+   `fill={color}` with no stroke. Enterprise icons (`Apple`, `Github`, `OpenCode`), SO
+   icons (`Linux`, `Windows`) plus `Link`, `Mail`, `Repo`, `Star` and `Website` are filled;
+   `Copy`, `CopyCheck`, `Globe`, `Share` and `X` are stroke-based.
 8. An optional first JSDoc comment (`/** Description */` at the top of the file) is
    extracted by the generator as the icon description. If it is absent, the README lists
    only the icon name.
