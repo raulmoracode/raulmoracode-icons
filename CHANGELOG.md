@@ -11,7 +11,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-Nothing pending yet.
+### Added
+
+- `Language` icon (#109).
 
 ## [2.0.0] - 2026-12-24
 

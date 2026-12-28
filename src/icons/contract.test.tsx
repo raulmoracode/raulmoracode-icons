@@ -9,6 +9,7 @@ const FILLED_ICONS = new Set([
   'Github',
   'Linux',
   'Windows',
+  'Language',
   'Link',
   'Mail',
   'Repo',
@@ -23,7 +24,7 @@ describe('Icon contract', () => {
     expect(ICONS.map(([name]) => name).sort()).toEqual(
       Object.keys(icons).sort()
     );
-    expect(ICONS).toHaveLength(14);
+    expect(ICONS).toHaveLength(15);
   });
 
   it.each(ICONS)('%s exposes the default attributes', (name, Icon) => {
