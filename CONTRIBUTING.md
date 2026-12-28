@@ -57,7 +57,7 @@ pnpm run build
 - `src/icons/enterprise/` - filled company/product logos (`Apple`, `Github`).
 - `src/icons/so/` - filled operating-system logos (`Linux`, `Windows`).
 - `src/icons/common/` - general UI icons (`Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`,
-  `Repo`, `Share`, `Star`, `Website`, `X`).
+  `Plugin`, `Repo`, `Share`, `Star`, `Website`, `X`).
 - `src/types.ts` - the shared `IconProps` interface.
 - `src/index.ts` - **generated** barrel of named exports.
 - `src/index.test.ts` - registry test that checks the barrel matches icon files.
