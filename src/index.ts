@@ -17,6 +17,7 @@ export { Language } from './icons/common/Language.js';
 export { Light } from './icons/common/Light.js';
 export { Link } from './icons/common/Link.js';
 export { Mail } from './icons/common/Mail.js';
+export { Palette } from './icons/common/Palette.js';
 export { Plugin } from './icons/common/Plugin.js';
 export { Repo } from './icons/common/Repo.js';
 export { Share } from './icons/common/Share.js';
