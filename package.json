@@ -36,6 +36,10 @@
       "types": "./dist/icons/enterprise/Github.d.ts",
       "import": "./dist/icons/enterprise/Github.js"
     },
+    "./OpenCode": {
+      "types": "./dist/icons/enterprise/OpenCode.d.ts",
+      "import": "./dist/icons/enterprise/OpenCode.js"
+    },
     "./Linux": {
       "types": "./dist/icons/so/Linux.d.ts",
       "import": "./dist/icons/so/Linux.js"
@@ -55,6 +59,10 @@
     "./Globe": {
       "types": "./dist/icons/common/Globe.d.ts",
       "import": "./dist/icons/common/Globe.js"
+    },
+    "./Light": {
+      "types": "./dist/icons/common/Light.d.ts",
+      "import": "./dist/icons/common/Light.js"
     },
     "./Link": {
       "types": "./dist/icons/common/Link.d.ts",
