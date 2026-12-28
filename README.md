@@ -90,8 +90,9 @@ Icons are grouped by purpose:
 - **SO:** operating-system logos.
 - **Common:** general UI glyphs.
 
-The Enterprise and SO icons as well as `Link`, `Mail`, `Repo`, `Star` and `Website`
-use filled paths; `Copy`, `CopyCheck`, `Globe`, `Share` and `X` use stroke-based paths.
+The Enterprise icons (`Apple`, `Github`, `OpenCode`) and SO icons (`Linux`, `Windows`) as
+well as `Link`, `Mail`, `Repo`, `Star` and `Website` use filled paths; `Copy`, `CopyCheck`,
+`Globe`, `Share` and `X` use stroke-based paths.
 Both styles inherit `currentColor` by default.
 
 ### Enterprise
