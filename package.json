@@ -56,6 +56,10 @@
       "types": "./dist/icons/common/CopyCheck.d.ts",
       "import": "./dist/icons/common/CopyCheck.js"
     },
+    "./Create": {
+      "types": "./dist/icons/common/Create.d.ts",
+      "import": "./dist/icons/common/Create.js"
+    },
     "./Globe": {
       "types": "./dist/icons/common/Globe.d.ts",
       "import": "./dist/icons/common/Globe.js"

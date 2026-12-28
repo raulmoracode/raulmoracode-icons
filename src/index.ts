@@ -12,6 +12,7 @@ export { Windows } from './icons/so/Windows.js';
 //COMMON
 export { Copy } from './icons/common/Copy.js';
 export { CopyCheck } from './icons/common/CopyCheck.js';
+export { Create } from './icons/common/Create.js';
 export { Globe } from './icons/common/Globe.js';
 export { Light } from './icons/common/Light.js';
 export { Link } from './icons/common/Link.js';
