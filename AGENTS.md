@@ -10,9 +10,9 @@ for agent behavior and update the docs together.
 - **Package:** `@raulmoracode/icons`, version `2.0.0` in `package.json`, MIT license,
   published to the public npm registry.
 - **What it is:** a React 19 SVG icon library written in TypeScript and built as native
-  ESM. It currently ships 14 icons in three groups: `enterprise` (`Apple`, `Github`),
-  `so` (`Linux`, `Windows`) and `common` (`Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`,
-  `Repo`, `Share`, `Star`, `Website`, `X`).
+  ESM. It currently ships 16 icons in three groups: `enterprise` (`Apple`, `Github`),
+  `so` (`Linux`, `Windows`) and `common` (`Copy`, `CopyCheck`, `Globe`, `Light`, `Link`,
+  `Mail`, `Plugin`, `Repo`, `Share`, `Star`, `Website`, `X`).
 - **Dependencies:** `react` is a peer dependency (`^19.0.0`); there are no runtime
   dependencies. Dev tooling: TypeScript 7, Vitest 5, Biome 2.6.11, Vite 8, Testing Library.
 - **Package manager:** pnpm 12 (`packageManager` in `package.json`). `pnpm-workspace.yaml`
