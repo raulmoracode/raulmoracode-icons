@@ -53,7 +53,7 @@ src/types.ts                       shared IconProps contract
 | --- | --- |
 | `src/icons/enterprise/` | Filled company/product logos: `Apple`, `Github`. |
 | `src/icons/so/` | Filled operating-system logos: `Linux`, `Windows`. |
-| `src/icons/common/` | General UI icons: `Copy`, `CopyCheck`, `Globe`, `Link`, `Mail`, `Repo`, `Share`, `Star`, `Website`, `X`. |
+| `src/icons/common/` | General UI icons: `Copy`, `CopyCheck`, `Globe`, `Light`, `Link`, `Mail`, `Repo`, `Share`, `Star`, `Website`, `X`. |
 | `src/types.ts` | `IconProps` interface shared by every icon component. |
 | `src/index.ts` | Generated barrel exporting every icon component. |
 | `src/index.test.ts` | Registry consistency test: exported names must equal icon files. |
@@ -112,8 +112,8 @@ Each icon is a standalone `.tsx` file in one of the three icon group directories
 7. Stroke icons use `fill="none"`, `stroke={color}`, `strokeWidth="2"`,
    `strokeLinecap="round"` and `strokeLinejoin="round"`. Filled icons use
    `fill={color}` with no stroke. Enterprise and SO icons plus `Link`, `Mail`, `Repo`,
-   `Star` and `Website` are filled; `Copy`, `CopyCheck`, `Globe`, `Share` and `X` are
-   stroke-based.
+   `Star` and `Website` are filled; `Copy`, `CopyCheck`, `Globe`, `Light`, `Share` and
+   `X` are stroke-based.
 8. An optional first JSDoc comment (`/** Description */` at the top of the file) is
    extracted by the generator as the icon description. If it is absent, the README lists
    only the icon name.
